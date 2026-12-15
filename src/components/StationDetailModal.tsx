@@ -31,7 +31,8 @@ export function StationDetailModal({ station, onClose }: StationDetailModalProps
         <div className="flex items-center justify-between pb-3 border-b border-border/60">
           <div className="flex items-center gap-2">
             <span className="text-xs text-accent font-bold uppercase tracking-wider">{station.network}</span>
-            <span className="text-xs text-frost/50">· 📍 {station.city}</span>
+            <span className="text-xs text-frost/75" aria-hidden="true">·</span>
+            <span className="text-xs font-semibold text-foreground">📍 {station.city}</span>
           </div>
 
           <button
@@ -48,7 +49,7 @@ export function StationDetailModal({ station, onClose }: StationDetailModalProps
           <h2 className="font-display text-2xl sm:text-3xl font-black text-foreground tracking-tight">
             {station.name}
           </h2>
-          <p className="mt-1 text-sm text-frost/80 flex items-start gap-1.5">
+          <p className="mt-1 text-sm text-foreground/85 flex items-start gap-1.5">
             <span>📍</span>
             <span>
               {station.address}
@@ -82,15 +83,15 @@ export function StationDetailModal({ station, onClose }: StationDetailModalProps
         {/* Key Metrics Grid */}
         <div className="mt-5 grid grid-cols-2 gap-3 text-center">
           <div className="rounded-2xl border border-border bg-ink2/50 p-4">
-            <span className="text-[10px] uppercase font-bold text-frost/50 block">Max Speed</span>
+            <span className="text-[10px] uppercase font-bold text-frost/85 block">Max Speed</span>
             <span className="font-display text-2xl font-extrabold text-foreground mt-0.5 block">
-              ⚡ {station.maxPowerKw} <span className="text-xs font-normal text-frost/60">kW</span>
+              ⚡ {station.maxPowerKw} <span className="text-xs font-normal text-frost/85">kW</span>
             </span>
           </div>
           <div className="rounded-2xl border border-border bg-ink2/50 p-4">
-            <span className="text-[10px] uppercase font-bold text-frost/50 block">Total Charging Bays</span>
+            <span className="text-[10px] uppercase font-bold text-frost/85 block">Total Charging Bays</span>
             <span className="font-display text-2xl font-extrabold text-accent mt-0.5 block">
-              🔌 {station.totalPorts} <span className="text-xs font-normal text-frost/60">Ports</span>
+              🔌 {station.totalPorts} <span className="text-xs font-normal text-frost/85">Ports</span>
             </span>
           </div>
         </div>
@@ -98,7 +99,7 @@ export function StationDetailModal({ station, onClose }: StationDetailModalProps
         {/* Connectors */}
         <div className="mt-5 space-y-4">
           <div>
-            <span className="text-[11px] uppercase tracking-wider text-frost/70 font-bold block mb-2">
+            <span className="text-[11px] uppercase tracking-wider text-frost/90 font-bold block mb-2">
               Supported Connectors
             </span>
             <div className="flex flex-wrap gap-2">
@@ -116,13 +117,13 @@ export function StationDetailModal({ station, onClose }: StationDetailModalProps
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <div className="rounded-xl border border-border bg-ink2/40 p-3">
-              <span className="text-[10px] uppercase font-bold text-frost/50 block">City & State</span>
+              <span className="text-[10px] uppercase font-bold text-frost/85 block">City & State</span>
               <span className="text-xs font-semibold text-foreground mt-0.5 block">
                 📍 {station.city} {station.state ? `· ${station.state}` : ""}
               </span>
             </div>
             <div className="rounded-xl border border-border bg-ink2/40 p-3">
-              <span className="text-[10px] uppercase font-bold text-frost/50 block">Operating Hours</span>
+              <span className="text-[10px] uppercase font-bold text-frost/85 block">Operating Hours</span>
               <span className="text-xs font-semibold text-foreground mt-0.5 block">
                 🕒 {station.hours || "24×7"}
               </span>
@@ -132,7 +133,7 @@ export function StationDetailModal({ station, onClose }: StationDetailModalProps
 
         {/* Footer link to dedicated page */}
         <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between text-xs">
-          <span className="text-frost/60">OpenStreetMap Verified Station</span>
+          <span className="text-frost/80">OpenStreetMap Verified Station</span>
           <Link
             to="/station/$stationId"
             params={{ stationId: station.id }}

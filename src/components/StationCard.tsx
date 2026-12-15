@@ -24,7 +24,7 @@ export function StationCard({ station, onSelect }: StationCardProps) {
         <span className="text-xs font-bold uppercase tracking-wider text-accent bg-accent/10 px-2.5 py-1 rounded-md border border-accent/30">
           {station.network}
         </span>
-        <span className="text-xs text-frost/70 font-semibold bg-ink2/80 px-2 py-0.5 rounded-md border border-border/50">
+        <span className="text-xs text-foreground/90 font-semibold bg-ink2/80 px-2 py-0.5 rounded-md border border-border/50">
           📍 {station.city}
         </span>
       </div>

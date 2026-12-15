@@ -411,7 +411,7 @@ export function IndiaEvMap({
               href="${googleMapsUrl}"
               target="_blank"
               rel="noopener noreferrer"
-              style="width: 100%; text-align: center; background: ${isLight ? "linear-gradient(135deg, #0284c7, #0ea5e9, #06b6d4)" : "linear-gradient(135deg, #00f2fe, #0ea5e9, #0284c7)"}; color: #ffffff; font-weight: 900; font-size: 14px; padding: 12px 16px; border-radius: 12px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 16px rgba(14, 165, 233, 0.4); letter-spacing: 0.01em; border: 1px solid rgba(125, 211, 252, 0.4);"
+              style="width: 100%; text-align: center; background: ${isLight ? "linear-gradient(135deg, #075985, #0369a1)" : "linear-gradient(135deg, #22d3ee, #00f2fe, #38bdf8)"}; color: ${isLight ? "#ffffff" : "#020617"}; font-weight: 900; font-size: 14px; padding: 12px 16px; border-radius: 12px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 16px rgba(14, 165, 233, 0.4); letter-spacing: 0.01em; border: 1px solid rgba(186, 230, 253, 0.6);"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
@@ -420,7 +420,7 @@ export function IndiaEvMap({
             </a>
             <a
               href="/station/${station.id}"
-              style="width: 100%; text-align: center; background: ${isLight ? "linear-gradient(135deg, #0284c7, #0ea5e9, #06b6d4)" : "linear-gradient(135deg, #00f2fe, #0ea5e9, #0284c7)"}; color: #ffffff; font-size: 13px; font-weight: 800; padding: 10px 14px; border-radius: 10px; text-decoration: none; display: block; box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35); border: 1px solid rgba(125, 211, 252, 0.4);"
+              style="width: 100%; text-align: center; background: ${isLight ? "linear-gradient(135deg, #075985, #0369a1)" : "linear-gradient(135deg, #22d3ee, #00f2fe, #38bdf8)"}; color: ${isLight ? "#ffffff" : "#020617"}; font-size: 13px; font-weight: 800; padding: 10px 14px; border-radius: 10px; text-decoration: none; display: block; box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35); border: 1px solid rgba(186, 230, 253, 0.6);"
             >
               View Full Station Page →
             </a>

@@ -211,19 +211,19 @@ html[data-theme="light"] .text-charge-gradient {
 }
 
 .charge-button {
-  background: linear-gradient(135deg, #00f2fe 0%, #0ea5e9 45%, #0284c7 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #22d3ee 0%, #00f2fe 45%, #38bdf8 100%);
+  color: #020617;
   font-weight: 800;
   box-shadow: 0 4px 18px rgba(14, 165, 233, 0.4), 0 2px 8px rgba(2, 132, 199, 0.3);
-  border: 1px solid rgba(125, 211, 252, 0.4);
+  border: 1px solid rgba(186, 230, 253, 0.65);
 }
 
 .light .charge-button,
 html[data-theme="light"] .charge-button {
-  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #06b6d4 100%);
+  background: linear-gradient(135deg, #075985 0%, #0369a1 100%);
   color: #ffffff;
   box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
-  border: 1px solid rgba(14, 165, 233, 0.3);
+  border: 1px solid rgba(14, 165, 233, 0.35);
 }
 
 .status-chip {
