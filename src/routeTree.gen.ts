@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ConnectorsRouteImport } from './routes/connectors'
 import { Route as MapRouteImport } from './routes/map'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as StationsRouteImport } from './routes/stations'
 import { Route as StationStationIdRouteImport } from './routes/station.$stationId'
 import { Route as ApiV1SplatRouteImport } from './routes/api/v1/$'
@@ -29,6 +30,11 @@ const ConnectorsRoute = ConnectorsRouteImport.update({
 const MapRoute = MapRouteImport.update({
   id: '/map',
   path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StationsRoute = StationsRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/connectors': typeof ConnectorsRoute
   '/map': typeof MapRoute
+  '/privacy': typeof PrivacyRoute
   '/stations': typeof StationsRoute
   '/station/$stationId': typeof StationStationIdRoute
   '/api/v1/$': typeof ApiV1SplatRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/connectors': typeof ConnectorsRoute
   '/map': typeof MapRoute
+  '/privacy': typeof PrivacyRoute
   '/stations': typeof StationsRoute
   '/station/$stationId': typeof StationStationIdRoute
   '/api/v1/$': typeof ApiV1SplatRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/connectors': typeof ConnectorsRoute
   '/map': typeof MapRoute
+  '/privacy': typeof PrivacyRoute
   '/stations': typeof StationsRoute
   '/station/$stationId': typeof StationStationIdRoute
   '/api/v1/$': typeof ApiV1SplatRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/connectors'
     | '/map'
+    | '/privacy'
     | '/stations'
     | '/station/$stationId'
     | '/api/v1/$'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/connectors'
     | '/map'
+    | '/privacy'
     | '/stations'
     | '/station/$stationId'
     | '/api/v1/$'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '/'
     | '/connectors'
     | '/map'
+    | '/privacy'
     | '/stations'
     | '/station/$stationId'
     | '/api/v1/$'
@@ -103,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ConnectorsRoute: typeof ConnectorsRoute
   MapRoute: typeof MapRoute
+  PrivacyRoute: typeof PrivacyRoute
   StationsRoute: typeof StationsRoute
   StationStationIdRoute: typeof StationStationIdRoute
   ApiV1SplatRoute: typeof ApiV1SplatRoute
@@ -129,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/map'
       fullPath: '/map'
       preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/stations': {
@@ -159,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ConnectorsRoute: ConnectorsRoute,
   MapRoute: MapRoute,
+  PrivacyRoute: PrivacyRoute,
   StationsRoute: StationsRoute,
   StationStationIdRoute: StationStationIdRoute,
   ApiV1SplatRoute: ApiV1SplatRoute,

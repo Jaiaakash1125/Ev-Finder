@@ -148,6 +148,12 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             >
               Connector Guide
             </Link>
+            <Link
+              to="/privacy"
+              className={`transition ${pathname === "/privacy" ? "text-accent font-bold underline" : "text-frost/70 hover:text-foreground"}`}
+            >
+              Privacy Policy
+            </Link>
           </div>
           <span>© 2026 EV Stations India</span>
         </footer>
