@@ -184,10 +184,10 @@ function PrivacyPolicyPage() {
               <p className="rounded-xl border border-border bg-ink2/60 px-4 py-3 font-medium text-foreground">
                 Email:{" "}
                 <a
-                  href="mailto:jaiaakash205@gmail.com"
+                  href="mailto:pmpjhsy@gmail.com"
                   className="text-accent font-semibold hover:underline"
                 >
-                  jaiaakash205@gmail.com
+                  pmpjhsy@gmail.com
                 </a>
               </p>
             </section>
