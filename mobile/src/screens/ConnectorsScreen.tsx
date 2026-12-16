@@ -29,7 +29,8 @@ import {
   type ConnectorCategory,
   type ConnectorInfo,
 } from "../constants/connectors";
-import { colors, radius, spacing } from "../theme/theme";
+import { radius, spacing } from "../theme/theme";
+import { useTheme, type AppThemeColors } from "../theme/ThemeContext";
 import { EmptyState } from "../components/EmptyState";
 
 type ConnectorsNavProp = BottomTabNavigationProp<MainTabParamList, "Connectors">;
@@ -47,7 +48,7 @@ function getCategoryLabel(category: ConnectorCategory): string {
   }
 }
 
-function getCategoryBadgeColor(category: ConnectorCategory): string {
+function getCategoryBadgeColor(category: ConnectorCategory, colors: AppThemeColors): string {
   switch (category) {
     case "dc_fast":
       return colors.accent;
@@ -64,10 +65,12 @@ interface ConnectorCardProps {
   connector: ConnectorInfo;
   onOpenSpecs: (connector: ConnectorInfo) => void;
   onFindStations: (filterQuery: string) => void;
+  colors: AppThemeColors;
+  styles: ReturnType<typeof createStyles>;
 }
 
-const ConnectorCard = memo(({ connector, onOpenSpecs, onFindStations }: ConnectorCardProps) => {
-  const badgeColor = getCategoryBadgeColor(connector.category);
+const ConnectorCard = memo(({ connector, onOpenSpecs, onFindStations, colors, styles }: ConnectorCardProps) => {
+  const badgeColor = getCategoryBadgeColor(connector.category, colors);
 
   return (
     <View style={styles.card}>
@@ -154,6 +157,8 @@ const ConnectorCard = memo(({ connector, onOpenSpecs, onFindStations }: Connecto
 
 export const ConnectorsScreen: React.FC = () => {
   const navigation = useNavigation<ConnectorsNavProp>();
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
 
   const [selectedCategory, setSelectedCategory] = useState<"all" | ConnectorCategory>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -275,6 +280,8 @@ export const ConnectorsScreen: React.FC = () => {
                 connector={c}
                 onOpenSpecs={handleOpenSpecs}
                 onFindStations={handleFindStations}
+                colors={colors}
+                styles={styles}
               />
             ))}
           </View>
@@ -397,7 +404,7 @@ export const ConnectorsScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppThemeColors) => StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,

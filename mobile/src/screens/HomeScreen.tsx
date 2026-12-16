@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   RefreshControl,
+  Image,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
@@ -25,7 +26,11 @@ import {
   Map as MapIcon,
   Navigation,
   X,
+  Info,
+  Sun,
+  Moon,
 } from "lucide-react-native";
+import { useTheme, type AppThemeColors } from "../theme/ThemeContext";
 
 import type { Station } from "../types";
 import type { MainTabParamList, RootStackParamList } from "../navigation/types";
@@ -36,7 +41,7 @@ import {
   isAbortError,
 } from "../api/stationsApi";
 import { BENGALURU_CENTER, TOP_CITIES, cityCoordinates } from "../constants/cities";
-import { colors, radius, spacing } from "../theme/theme";
+import { radius, spacing } from "../theme/theme";
 import { LoadingState } from "../components/LoadingState";
 import { ErrorState } from "../components/ErrorState";
 import { EmptyState } from "../components/EmptyState";
@@ -50,9 +55,11 @@ type HomeNavigationProp = CompositeNavigationProp<
 interface NearbyStationCardProps {
   station: Station;
   onPress: (station: Station) => void;
+  colors: AppThemeColors;
+  styles: ReturnType<typeof createStyles>;
 }
 
-const NearbyStationCard = memo(({ station, onPress }: NearbyStationCardProps) => {
+const NearbyStationCard = memo(({ station, onPress, colors, styles }: NearbyStationCardProps) => {
   const statusColor =
     station.status === "available"
       ? colors.success
@@ -111,6 +118,8 @@ const NearbyStationCard = memo(({ station, onPress }: NearbyStationCardProps) =>
 
 export const HomeScreen: React.FC = () => {
   const navigation = useNavigation<HomeNavigationProp>();
+  const { isDark, colors, toggleTheme } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [stationCount, setStationCount] = useState<number | null>(null);
@@ -252,9 +261,14 @@ export const HomeScreen: React.FC = () => {
 
   const renderNearbyCard = useCallback(
     ({ item }: { item: Station }) => (
-      <NearbyStationCard station={item} onPress={handleOpenStation} />
+      <NearbyStationCard
+        station={item}
+        onPress={handleOpenStation}
+        colors={colors}
+        styles={styles}
+      />
     ),
-    [handleOpenStation]
+    [handleOpenStation, colors, styles]
   );
 
   return (
@@ -282,13 +296,32 @@ export const HomeScreen: React.FC = () => {
 
         {/* Hero Section */}
         <View style={styles.heroSection}>
-          <View style={styles.brandRow}>
-            <View style={styles.logoBadge}>
-              <Zap size={16} color={colors.accent} fill={colors.accent} />
+          <View style={styles.topBrandHeader}>
+            <View style={styles.brandRow}>
+              <View style={styles.logoFrame}>
+                <Image
+                  source={require("../../assets/icon.png")}
+                  style={styles.logoImage}
+                  resizeMode="contain"
+                />
+              </View>
+              <Text style={styles.brandText}>
+                EV<Text style={styles.brandAccent}> STATIONS</Text> INDIA
+              </Text>
             </View>
-            <Text style={styles.brandText}>
-              EV<Text style={styles.brandAccent}>FINDER</Text> INDIA
-            </Text>
+
+            <TouchableOpacity
+              style={styles.themeToggleBtn}
+              onPress={toggleTheme}
+              activeOpacity={0.8}
+              accessibilityLabel="Toggle Light or Dark Theme"
+            >
+              {isDark ? (
+                <Sun size={17} color="#f59e0b" fill="#f59e0b" />
+              ) : (
+                <Moon size={17} color="#0284c7" fill="#0284c7" />
+              )}
+            </TouchableOpacity>
           </View>
 
           <Text style={styles.heroTitle}>
@@ -458,7 +491,7 @@ export const HomeScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppThemeColors) => StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,
@@ -474,19 +507,37 @@ const styles = StyleSheet.create({
     paddingTop: spacing.lg,
     paddingBottom: spacing.md,
   },
+  topBrandHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginBottom: spacing.md,
+  },
   brandRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: spacing.sm,
-    marginBottom: spacing.md,
   },
-  logoBadge: {
-    width: 30,
-    height: 30,
+  logoFrame: {
+    width: 32,
+    height: 32,
     borderRadius: radius.sm,
-    backgroundColor: "rgba(0, 242, 254, 0.12)",
+    backgroundColor: "#ffffff",
+    padding: 2,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  logoImage: {
+    width: "100%",
+    height: "100%",
+  },
+  themeToggleBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: radius.md,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: "rgba(0, 242, 254, 0.3)",
+    borderColor: colors.border,
     alignItems: "center",
     justifyContent: "center",
   },

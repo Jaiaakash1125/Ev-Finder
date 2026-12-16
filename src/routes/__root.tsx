@@ -83,16 +83,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Find and filter EV charging stations across India with live availability, connector types and pricing.",
+          "Discover 8,000+ public EV charging stations across India. Search by city, connector type, and charging power (kW) with interactive maps and Google Maps GPS navigation.",
       },
+      { property: "og:site_name", content: "EV Stations India" },
       { property: "og:title", content: "EV Stations India — EV Charging Stations Across India" },
       {
         property: "og:description",
         content:
-          "India's EV charging directory: 48,200+ charging points across 28 states.",
+          "India's EV charging station directory: explore 8,000+ charging locations across Indian cities and highways by connector type and power.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://ev-finder-india.online/images/ev-finder-logo.png" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://ev-finder-india.online/images/ev-finder-logo.png" },
     ],
     links: [
       {
@@ -110,9 +113,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", href: "/favicon-48x48.png", type: "image/png", sizes: "48x48" },
+      { rel: "icon", href: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { rel: "icon", href: "/favicon-192x192.png", type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
     scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Organization",
+              name: "EV Stations India",
+              url: "https://ev-finder-india.online",
+              logo: "https://ev-finder-india.online/images/ev-finder-logo.png",
+            },
+            {
+              "@type": "WebSite",
+              name: "EV Stations India",
+              url: "https://ev-finder-india.online",
+              description:
+                "Discover 8,000+ public EV charging stations across India by city, connector type, and charging power.",
+            },
+          ],
+        }),
+      },
       {
         children: `
           (function() {

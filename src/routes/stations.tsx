@@ -33,13 +33,13 @@ export const Route = createFileRoute("/stations")({
       {
         name: "description",
         content:
-          "Filter India's EV charging network by city, charging type (DC Fast / AC), connector type, speed (kW), availability with instant Google Maps GPS directions.",
+          "Filter 8,000+ EV charging stations across India by city, charging network, connector type, and power (kW) with instant Google Maps GPS directions.",
       },
       { property: "og:title", content: "List View — EV Charging Stations in India" },
       {
         property: "og:description",
         content:
-          "Search and filter EV charging stations across India in list view with live port status, speed filters, and Google Maps GPS navigation.",
+          "Search and filter 8,000+ public EV charging stations across India in list view with connector specs, speed filters, and Google Maps navigation.",
       },
     ],
   }),

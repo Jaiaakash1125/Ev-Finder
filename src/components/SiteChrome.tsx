@@ -6,9 +6,18 @@ import { ThemeToggle } from "./ThemeToggle";
 export function SiteChrome({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const currentYear = new Date().getFullYear();
   const isMapActive = pathname === "/map";
   const isListActive = pathname.startsWith("/stations") || pathname.startsWith("/station");
   const isConnectorsActive = pathname === "/connectors" || pathname.startsWith("/connector");
+  const isAboutActive =
+    pathname === "/about" ||
+    pathname === "/privacy-policy" ||
+    pathname === "/privacy" ||
+    pathname === "/terms-and-conditions" ||
+    pathname === "/disclaimer" ||
+    pathname === "/acknowledgements" ||
+    pathname === "/support";
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-background font-body text-foreground transition-colors duration-300">
@@ -33,10 +42,16 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             onClick={() => setIsMobileMenuOpen(false)}
             className="flex items-center gap-3"
           >
-            <div className="grid size-9 place-items-center rounded-xl charge-button font-display font-black shadow-md shadow-accent/20">
-              ⚡
+            <div className="size-9 rounded-xl bg-white p-1 shadow-md shadow-emerald-500/15 border border-emerald-500/30 flex items-center justify-center overflow-hidden">
+              <img
+                src="/images/ev-finder-logo.png"
+                alt="EV Stations India"
+                className="size-full object-contain"
+              />
             </div>
-            <span className="font-display text-xl font-extrabold tracking-tight">EV Stations India</span>
+            <span className="font-display text-xl font-extrabold tracking-tight">
+              EV Stations India
+            </span>
           </Link>
           <nav
             id="primary-navigation"
@@ -79,6 +94,18 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                 <span className="size-2 rounded-full bg-accent animate-pulse" />
               )}
               Connector Guide
+            </Link>
+            <Link
+              to="/about"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-200 ${
+                isAboutActive
+                  ? "bg-accent/15 text-accent border border-accent/40 font-bold shadow-sm shadow-accent/10"
+                  : "text-frost/70 hover:text-foreground hover:bg-ink2/60 border border-transparent"
+              }`}
+            >
+              {isAboutActive && <span className="size-2 rounded-full bg-accent animate-pulse" />}
+              About Us
             </Link>
           </nav>
           <div className="flex items-center gap-3">
@@ -123,39 +150,126 @@ export function SiteChrome({ children }: { children: ReactNode }) {
 
         {children}
 
-        <footer className="px-6 sm:px-8 lg:px-14 pb-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-border pt-8 text-sm text-frost/60">
-          <div className="flex items-center gap-3">
-            <span className="font-display font-bold text-foreground">EV Stations India</span>
-            <span className="text-xs text-frost/50">· OpenStreetMap Powered</span>
-            <ThemeToggle className="size-7 rounded-lg text-xs" />
+        <footer className="px-6 sm:px-8 lg:px-14 pb-10 pt-10 border-t border-border bg-background/40 backdrop-blur-sm text-sm text-frost/75">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 pb-8 border-b border-border/60">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <div className="size-8 rounded-lg bg-white p-0.5 border border-emerald-500/30 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="/images/ev-finder-logo.png"
+                    alt="EV Stations India"
+                    className="size-full object-contain"
+                  />
+                </div>
+                <span className="font-display text-base font-extrabold text-foreground">
+                  EV Stations India
+                </span>
+              </div>
+              <p className="text-xs font-semibold text-emerald-400">Find. Charge. Drive.</p>
+              <p className="text-xs text-frost/70 leading-relaxed">
+                Public EV charging station discovery across India with OpenStreetMap mapping and
+                external GPS navigation.
+              </p>
+              <div className="pt-1 flex items-center gap-2">
+                <ThemeToggle className="size-7 rounded-lg text-xs" />
+                <span className="text-xs text-frost/60">Toggle theme</span>
+              </div>
+            </div>
+
+            <div className="space-y-2.5">
+              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-foreground">
+                Quick Links
+              </h3>
+              <ul className="space-y-1.5 text-xs sm:text-sm">
+                <li>
+                  <Link to="/" className="text-frost/80 hover:text-accent transition">
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/map" className="text-frost/80 hover:text-accent transition">
+                    Map View
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/stations" className="text-frost/80 hover:text-accent transition">
+                    List View
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/connectors" className="text-frost/80 hover:text-accent transition">
+                    Connector Guide
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/about" className="text-frost/80 hover:text-accent transition">
+                    About Us
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-2.5">
+              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-foreground">
+                Legal
+              </h3>
+              <ul className="space-y-1.5 text-xs sm:text-sm">
+                <li>
+                  <Link to="/privacy-policy" className="text-frost/80 hover:text-accent transition">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/terms-and-conditions"
+                    className="text-frost/80 hover:text-accent transition"
+                  >
+                    Terms and Conditions
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/disclaimer" className="text-frost/80 hover:text-accent transition">
+                    Disclaimer
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/acknowledgements"
+                    className="text-frost/80 hover:text-accent transition"
+                  >
+                    Data Sources and Acknowledgements
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-2.5">
+              <h3 className="font-display text-xs font-bold uppercase tracking-wider text-foreground">
+                Support
+              </h3>
+              <ul className="space-y-1.5 text-xs sm:text-sm">
+                <li>
+                  <Link to="/support" className="text-frost/80 hover:text-accent transition">
+                    Contact and Support
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to="/support"
+                    hash="report-issue"
+                    className="text-frost/80 hover:text-accent transition"
+                  >
+                    Report an Issue
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-6 text-xs sm:text-sm font-medium">
-            <Link
-              to="/map"
-              className={`transition ${isMapActive ? "text-accent font-bold underline" : "text-frost/70 hover:text-foreground"}`}
-            >
-              Map View
-            </Link>
-            <Link
-              to="/stations"
-              className={`transition ${isListActive ? "text-accent font-bold underline" : "text-frost/70 hover:text-foreground"}`}
-            >
-              List View
-            </Link>
-            <Link
-              to="/connectors"
-              className={`transition ${isConnectorsActive ? "text-accent font-bold underline" : "text-frost/70 hover:text-foreground"}`}
-            >
-              Connector Guide
-            </Link>
-            <Link
-              to="/privacy"
-              className={`transition ${pathname === "/privacy" ? "text-accent font-bold underline" : "text-frost/70 hover:text-foreground"}`}
-            >
-              Privacy Policy
-            </Link>
+
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-frost/65">
+            <span>© {currentYear} EV Stations India Team. Third-party map data and trademarks belong to their respective owners.</span>
+            <span>OpenStreetMap Powered</span>
           </div>
-          <span>© 2026 EV Stations India</span>
         </footer>
       </div>
     </div>

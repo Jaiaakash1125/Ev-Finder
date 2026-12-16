@@ -10,7 +10,8 @@ import {
   ActivityIndicator,
 } from "react-native";
 import { X, Search, MapPin, Check } from "lucide-react-native";
-import { colors, radius, spacing } from "../theme/theme";
+import { radius, spacing } from "../theme/theme";
+import { useTheme, type AppThemeColors } from "../theme/ThemeContext";
 import { cleanCityList } from "../utils/cityUtils";
 
 interface CityPickerModalProps {
@@ -28,16 +29,18 @@ interface CityRowProps {
   city: string;
   isSelected: boolean;
   onSelect: (city: string) => void;
+  styles: ReturnType<typeof createStyles>;
+  primaryColor: string;
 }
 
-const CityRow = memo(({ city, isSelected, onSelect }: CityRowProps) => (
+const CityRow = memo(({ city, isSelected, onSelect, styles, primaryColor }: CityRowProps) => (
   <TouchableOpacity
     style={[styles.cityRow, isSelected && styles.cityRowSelected]}
     onPress={() => onSelect(city)}
     activeOpacity={0.75}
   >
     <Text style={[styles.cityText, isSelected && styles.cityTextSelected]}>{city}</Text>
-    {isSelected ? <Check size={16} color={colors.primary} /> : null}
+    {isSelected ? <Check size={16} color={primaryColor} /> : null}
   </TouchableOpacity>
 ));
 
@@ -51,11 +54,11 @@ export const CityPickerModal: React.FC<CityPickerModalProps> = ({
   onSelectCity,
   onRetryLoad,
 }) => {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const [filterText, setFilterText] = useState("");
 
-  const cleanedCities = useMemo(() => {
-    return cleanCityList(cities);
-  }, [cities]);
+  const cleanedCities = useMemo(() => cleanCityList(cities), [cities]);
 
   const filteredCities = useMemo(() => {
     const q = filterText.trim().toLowerCase();
@@ -75,9 +78,15 @@ export const CityPickerModal: React.FC<CityPickerModalProps> = ({
 
   const renderCityItem = useCallback(
     ({ item }: { item: string }) => (
-      <CityRow city={item} isSelected={selectedCity === item} onSelect={handlePick} />
+      <CityRow
+        city={item}
+        isSelected={selectedCity === item}
+        onSelect={handlePick}
+        styles={styles}
+        primaryColor={colors.primary}
+      />
     ),
-    [selectedCity, handlePick]
+    [selectedCity, handlePick, styles, colors.primary]
   );
 
   return (
@@ -147,117 +156,82 @@ export const CityPickerModal: React.FC<CityPickerModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    justifyContent: "flex-end",
-    backgroundColor: "rgba(0, 0, 0, 0.75)",
-  },
-  backdrop: {
-    flex: 1,
-  },
-  sheet: {
-    backgroundColor: colors.backgroundSecondary,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    borderWidth: 1,
-    borderColor: colors.border,
-    height: "75%",
-    paddingHorizontal: spacing.xl,
-    paddingTop: spacing.lg,
-    paddingBottom: spacing.xl,
-  },
-  header: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingBottom: spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.borderSubtle,
-  },
-  headerLeft: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: "900",
-    color: colors.foreground,
-  },
-  closeBtn: {
-    padding: 6,
-    borderRadius: radius.full,
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
-  },
-  searchBox: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    backgroundColor: colors.background,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: radius.md,
-    paddingHorizontal: spacing.md,
-    height: 44,
-    marginVertical: spacing.md,
-  },
-  searchInput: {
-    flex: 1,
-    fontSize: 14,
-    color: colors.foreground,
-  },
-  listContent: {
-    paddingBottom: spacing.lg,
-  },
-  cityRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    paddingVertical: 13,
-    paddingHorizontal: spacing.md,
-    borderRadius: radius.md,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.borderSubtle,
-  },
-  cityRowSelected: {
-    backgroundColor: colors.backgroundInput,
-  },
-  cityText: {
-    fontSize: 14,
-    fontWeight: "600",
-    color: colors.foreground,
-  },
-  cityTextSelected: {
-    color: colors.primary,
-    fontWeight: "800",
-  },
-  centerBox: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: spacing.sm,
-    padding: spacing.xl,
-  },
-  statusText: {
-    fontSize: 13,
-    color: colors.foregroundMuted,
-  },
-  errorText: {
-    fontSize: 13,
-    color: colors.destructive,
-    textAlign: "center",
-  },
-  retryBtn: {
-    marginTop: spacing.xs,
-    backgroundColor: colors.primary,
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    borderRadius: radius.full,
-  },
-  retryText: {
-    fontSize: 13,
-    fontWeight: "800",
-    color: colors.accentForeground,
-  },
-});
+const createStyles = (colors: AppThemeColors) =>
+  StyleSheet.create({
+    overlay: {
+      flex: 1,
+      justifyContent: "flex-end",
+      backgroundColor: "rgba(0, 0, 0, 0.75)",
+    },
+    backdrop: { flex: 1 },
+    sheet: {
+      backgroundColor: colors.backgroundSecondary,
+      borderTopLeftRadius: 24,
+      borderTopRightRadius: 24,
+      borderWidth: 1,
+      borderColor: colors.border,
+      height: "75%",
+      paddingHorizontal: spacing.xl,
+      paddingTop: spacing.lg,
+      paddingBottom: spacing.xl,
+    },
+    header: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      paddingBottom: spacing.md,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.borderSubtle,
+    },
+    headerLeft: { flexDirection: "row", alignItems: "center", gap: 8 },
+    title: { fontSize: 18, fontWeight: "900", color: colors.foreground },
+    closeBtn: {
+      padding: 6,
+      borderRadius: radius.full,
+      backgroundColor: colors.backgroundInput,
+    },
+    searchBox: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      backgroundColor: colors.background,
+      borderWidth: 1,
+      borderColor: colors.border,
+      borderRadius: radius.md,
+      paddingHorizontal: spacing.md,
+      height: 44,
+      marginVertical: spacing.md,
+    },
+    searchInput: { flex: 1, fontSize: 14, color: colors.foreground },
+    listContent: { paddingBottom: spacing.lg },
+    cityRow: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+      paddingVertical: 13,
+      paddingHorizontal: spacing.md,
+      borderRadius: radius.md,
+      borderBottomWidth: 1,
+      borderBottomColor: colors.borderSubtle,
+    },
+    cityRowSelected: { backgroundColor: colors.backgroundInput },
+    cityText: { fontSize: 14, fontWeight: "600", color: colors.foreground },
+    cityTextSelected: { color: colors.primary, fontWeight: "800" },
+    centerBox: {
+      flex: 1,
+      alignItems: "center",
+      justifyContent: "center",
+      gap: spacing.sm,
+      padding: spacing.xl,
+    },
+    statusText: { fontSize: 13, color: colors.foregroundMuted },
+    errorText: { fontSize: 13, color: colors.destructive, textAlign: "center" },
+    retryBtn: {
+      marginTop: spacing.xs,
+      backgroundColor: colors.primary,
+      paddingHorizontal: spacing.lg,
+      paddingVertical: spacing.sm,
+      borderRadius: radius.full,
+    },
+    retryText: { fontSize: 13, fontWeight: "800", color: colors.accentForeground },
+  });

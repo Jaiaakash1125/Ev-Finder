@@ -45,17 +45,17 @@ export const Route = createFileRoute("/map")({
   }),
   head: () => ({
     meta: [
-      { title: "Live EV Charging Map of India | EV Stations India" },
+      { title: "EV Charging Map of India | EV Stations India" },
       {
         name: "description",
         content:
-          "Interactive open map of 48,200+ EV charging stations across India. Live availability, DC Fast/AC filters, connector speeds, and instant Google Maps GPS navigation.",
+          "Interactive open map of 8,000+ EV charging stations across India. Filter by DC Fast/AC chargers, connector types, and charging power with Google Maps GPS navigation.",
       },
-      { property: "og:title", content: "Live EV Charging Map of India | EV Stations India" },
+      { property: "og:title", content: "EV Charging Map of India | EV Stations India" },
       {
         property: "og:description",
         content:
-          "Browse live EV charging stations across 28 Indian states with live port availability and exact Google Maps GPS redirection.",
+          "Browse 8,000+ public EV charging stations across Indian cities and highways with Street, Satellite, and OpenStreetMap layers plus GPS navigation.",
       },
     ],
   }),

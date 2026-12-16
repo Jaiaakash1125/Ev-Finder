@@ -26,7 +26,8 @@ import {
   getErrorMessage,
   isAbortError,
 } from "../api/stationsApi";
-import { colors, radius, spacing } from "../theme/theme";
+import { radius, spacing } from "../theme/theme";
+import { useTheme, type AppThemeColors } from "../theme/ThemeContext";
 import { openStationDirections } from "../utils/maps";
 import { LeafletMapView } from "../components/LeafletMapView";
 import { LoadingState } from "../components/LoadingState";
@@ -44,6 +45,8 @@ const STATUS_LABEL: Record<Station["status"], string> = {
 
 export const StationDetailScreen: React.FC<Props> = ({ route, navigation }) => {
   const { stationId, station: initialStation } = route.params;
+  const { isDark, colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
 
   const [station, setStation] = useState<Station | null>(initialStation || null);
   const [loading, setLoading] = useState<boolean>(!initialStation);
@@ -296,7 +299,7 @@ export const StationDetailScreen: React.FC<Props> = ({ route, navigation }) => {
               stations={singleStationList}
               center={mapCenter}
               onSelectStation={() => {}}
-              isDark
+              isDark={isDark}
             />
           </View>
         </View>
@@ -305,7 +308,7 @@ export const StationDetailScreen: React.FC<Props> = ({ route, navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppThemeColors) => StyleSheet.create({
   flex: {
     flex: 1,
     backgroundColor: colors.background,

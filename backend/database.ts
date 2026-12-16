@@ -174,14 +174,13 @@ function buildStationWhere(filters: StationFilters) {
 
 export async function testDatabaseConnection() {
   const pool = getPool();
-  const [results] = await Promise.all([
+  const [[countRows], [tables]] = await Promise.all([
     pool.query<RowDataPacket[]>("SELECT COUNT(*) AS total FROM `ev_stations`"),
     pool.execute<(RowDataPacket & { table_name: string })[]>(
       "SELECT `table_name` FROM `information_schema`.`tables` WHERE `table_schema` = DATABASE() AND `table_name` IN (?, ?)",
       ["ev_stations", "ev_reviews"],
     ),
   ]);
-  const [countRows, tables] = results;
   const countRow = countRows[0];
   if (!countRow || tables.length !== 2) {
     throw new Error("Database schema is incomplete. Import the latest backend/schema.sql file.");

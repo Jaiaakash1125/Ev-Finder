@@ -38,7 +38,8 @@ import {
   getErrorMessage,
   isAbortError,
 } from "../api/stationsApi";
-import { colors, radius, spacing } from "../theme/theme";
+import { radius, spacing } from "../theme/theme";
+import { useTheme, type AppThemeColors } from "../theme/ThemeContext";
 import { openStationDirections } from "../utils/maps";
 import { loadCachedStations, saveCachedStations } from "../utils/stationCache";
 import { StationCardMobile } from "../components/StationCardMobile";
@@ -63,6 +64,8 @@ const SEARCH_DEBOUNCE_MS = 400;
 export const StationsScreen: React.FC = () => {
   const navigation = useNavigation<StationsNavigationProp>();
   const route = useRoute<StationsRouteProp>();
+  const { isDark, colors } = useTheme();
+  const styles = React.useMemo(() => createStyles(colors), [colors]);
 
   const [stations, setStations] = useState<Station[]>([]);
   const [totalCount, setTotalCount] = useState<number>(0);
@@ -364,9 +367,10 @@ export const StationsScreen: React.FC = () => {
         showDistance={nearMe}
         onPress={handlePressStation}
         onNavigate={handleNavigateStation}
+        isDark={isDark}
       />
     ),
-    [nearMe, handlePressStation, handleNavigateStation]
+    [nearMe, handlePressStation, handleNavigateStation, isDark]
   );
 
   const activeFilterCount = [
@@ -590,13 +594,13 @@ export const StationsScreen: React.FC = () => {
           }))
         }
         showCitySection={false}
-        isDark
+        isDark={isDark}
       />
     </SafeAreaView>
   );
 };
 
-const styles = StyleSheet.create({
+const createStyles = (colors: AppThemeColors) => StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: colors.background,

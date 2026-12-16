@@ -24,7 +24,8 @@ import {
   isAbortError,
 } from "../api/stationsApi";
 import { BENGALURU_CENTER, cityCoordinates, INDIA_CENTER } from "../constants/cities";
-import { darkColors, lightColors, radius, spacing } from "../theme/theme";
+import { radius, spacing } from "../theme/theme";
+import { useTheme } from "../theme/ThemeContext";
 import { HeaderBar } from "../components/HeaderBar";
 import { FilterChipsBar } from "../components/FilterChipsBar";
 import { StationDetailBottomSheet } from "../components/StationDetailBottomSheet";
@@ -32,6 +33,7 @@ import {
   LeafletMapView,
   type MapBounds,
   type MapCenterTarget,
+  type MapTileStyle,
 } from "../components/LeafletMapView";
 import { FilterModal, DEFAULT_FILTERS, type FilterState } from "../components/FilterModal";
 import { ErrorState } from "../components/ErrorState";
@@ -71,8 +73,8 @@ function matchesClientFilters(station: Station, filters: FilterState): boolean {
 export const MapDiscoveryScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
 
-  const [isDark, setIsDark] = useState<boolean>(true);
-  const colors = isDark ? darkColors : lightColors;
+  const { isDark, colors, toggleTheme } = useTheme();
+  const [tileStyle, setTileStyle] = useState<MapTileStyle>("streets");
 
   const [stations, setStations] = useState<Station[]>([]);
   const [totalStationCount, setTotalStationCount] = useState<number | null>(null);
@@ -460,7 +462,7 @@ export const MapDiscoveryScreen: React.FC = () => {
         stationCount={displayCount}
         currentCity={filters.city}
         isDark={isDark}
-        onToggleTheme={() => setIsDark(!isDark)}
+        onToggleTheme={toggleTheme}
         activeFilterCount={activeFilterCount}
       />
 
@@ -499,7 +501,49 @@ export const MapDiscoveryScreen: React.FC = () => {
             onSelectStation={handleSelectStation}
             onBoundsChange={handleBoundsChange}
             isDark={isDark}
+            tileStyle={tileStyle}
           />
+
+          {/* Map Layer Selector (Streets / Satellite / OSM) */}
+          <View
+            style={[
+              styles.layerSwitcher,
+              {
+                backgroundColor: colors.backgroundSecondary,
+                borderColor: colors.border,
+              },
+            ]}
+          >
+            {(
+              [
+                { id: "streets", label: "Streets" },
+                { id: "satellite", label: "Satellite" },
+                { id: "osm", label: "OSM" },
+              ] as const
+            ).map((layer) => {
+              const active = tileStyle === layer.id;
+              return (
+                <TouchableOpacity
+                  key={layer.id}
+                  style={[
+                    styles.layerBtn,
+                    active && { backgroundColor: colors.primary },
+                  ]}
+                  onPress={() => setTileStyle(layer.id)}
+                  activeOpacity={0.85}
+                >
+                  <Text
+                    style={[
+                      styles.layerBtnText,
+                      { color: active ? colors.accentForeground : colors.foregroundMuted },
+                    ]}
+                  >
+                    {layer.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
 
           {loading ? (
             <View style={styles.loadingPill}>
@@ -622,5 +666,28 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.35,
     shadowRadius: 8,
     elevation: 6,
+  },
+  layerSwitcher: {
+    position: "absolute",
+    left: spacing.lg,
+    bottom: spacing.xl,
+    flexDirection: "row",
+    borderRadius: radius.full,
+    borderWidth: 1,
+    padding: 3,
+    gap: 2,
+    shadowColor: "#000",
+    shadowOpacity: 0.3,
+    shadowRadius: 6,
+    elevation: 6,
+  },
+  layerBtn: {
+    paddingHorizontal: 11,
+    paddingVertical: 7,
+    borderRadius: radius.full,
+  },
+  layerBtnText: {
+    fontSize: 11,
+    fontWeight: "800",
   },
 });

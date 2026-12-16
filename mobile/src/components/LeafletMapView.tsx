@@ -19,6 +19,8 @@ export interface MapBounds {
   max_lng: number;
 }
 
+export type MapTileStyle = "streets" | "satellite" | "osm";
+
 interface LeafletMapViewProps {
   stations: Station[];
   center?: MapCenterTarget;
@@ -26,6 +28,7 @@ interface LeafletMapViewProps {
   onSelectStation: (station: Station) => void;
   onBoundsChange?: (bounds: MapBounds) => void;
   isDark?: boolean;
+  tileStyle?: MapTileStyle;
 }
 
 const MAX_RENDERED_MARKERS = 2000;
@@ -37,12 +40,13 @@ export const LeafletMapView: React.FC<LeafletMapViewProps> = ({
   onSelectStation,
   onBoundsChange,
   isDark = true,
+  tileStyle = "streets",
 }) => {
   const webViewRef = useRef<WebView | null>(null);
   const iframeRef = useRef<any>(null);
   const lastCenterKeyRef = useRef<number | null>(null);
-  const latestPropsRef = useRef({ stations, center, userLocation, isDark });
-  latestPropsRef.current = { stations, center, userLocation, isDark };
+  const latestPropsRef = useRef({ stations, center, userLocation, isDark, tileStyle });
+  latestPropsRef.current = { stations, center, userLocation, isDark, tileStyle };
   const colors = isDark ? darkColors : lightColors;
 
   const pushMapData = (forceFly: boolean) => {
@@ -51,6 +55,7 @@ export const LeafletMapView: React.FC<LeafletMapViewProps> = ({
       center: curCenter,
       userLocation: curUserLoc,
       isDark: curDark,
+      tileStyle: curTileStyle,
     } = latestPropsRef.current;
 
     const cappedStations = curStations.slice(0, MAX_RENDERED_MARKERS);
@@ -75,7 +80,8 @@ export const LeafletMapView: React.FC<LeafletMapViewProps> = ({
           lngArg,
           zoomArg,
           curDark,
-          curUserLoc
+          curUserLoc,
+          curTileStyle
         );
       }
       return;
@@ -90,7 +96,8 @@ export const LeafletMapView: React.FC<LeafletMapViewProps> = ({
           ${lngArg === null ? "null" : lngArg},
           ${zoomArg === null ? "null" : zoomArg},
           ${curDark},
-          ${JSON.stringify(curUserLoc)}
+          ${JSON.stringify(curUserLoc)},
+          ${JSON.stringify(curTileStyle)}
         );
       }
       true;
@@ -118,7 +125,7 @@ export const LeafletMapView: React.FC<LeafletMapViewProps> = ({
 
   useEffect(() => {
     pushMapData(false);
-  }, [stations, center?.key, userLocation?.lat, userLocation?.lng, isDark]);
+  }, [stations, center?.key, userLocation?.lat, userLocation?.lng, isDark, tileStyle]);
 
   const htmlContent = useMemo(() => {
     return `
@@ -140,6 +147,9 @@ export const LeafletMapView: React.FC<LeafletMapViewProps> = ({
     }
     .light-tiles .leaflet-tile {
       filter: contrast(1.05) saturate(1.1);
+    }
+    .satellite-tiles .leaflet-tile {
+      filter: none;
     }
 
     .ev-custom-pin {
@@ -223,9 +233,25 @@ export const LeafletMapView: React.FC<LeafletMapViewProps> = ({
       attributionControl: false
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    var TILE_CONFIGS = {
+      streets: {
+        url: 'https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png',
+        subdomains: ['a', 'b']
+      },
+      satellite: {
+        url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+        subdomains: []
+      },
+      osm: {
+        url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        subdomains: ['a', 'b', 'c']
+      }
+    };
+
+    var currentTileStyle = 'streets';
+    var activeTileLayer = L.tileLayer(TILE_CONFIGS.streets.url, {
       maxZoom: 19,
-      subdomains: ['a', 'b', 'c']
+      subdomains: TILE_CONFIGS.streets.subdomains
     }).addTo(map);
 
     var clusterGroup = L.markerClusterGroup({
@@ -300,8 +326,25 @@ export const LeafletMapView: React.FC<LeafletMapViewProps> = ({
 
     var currentStationsMap = {};
 
-    window.updateMapData = function(stations, lat, lng, zoom, isDarkMode, userLoc) {
-      document.body.className = isDarkMode ? 'dark-tiles' : 'light-tiles';
+    window.updateMapData = function(stations, lat, lng, zoom, isDarkMode, userLoc, tileStyle) {
+      var targetStyle = TILE_CONFIGS[tileStyle] ? tileStyle : currentTileStyle;
+      if (targetStyle !== currentTileStyle) {
+        currentTileStyle = targetStyle;
+        if (activeTileLayer) {
+          map.removeLayer(activeTileLayer);
+        }
+        var cfg = TILE_CONFIGS[currentTileStyle];
+        activeTileLayer = L.tileLayer(cfg.url, {
+          maxZoom: 19,
+          subdomains: cfg.subdomains
+        }).addTo(map);
+      }
+
+      if (currentTileStyle === 'satellite') {
+        document.body.className = isDarkMode ? 'dark-tiles satellite-tiles' : 'light-tiles satellite-tiles';
+      } else {
+        document.body.className = isDarkMode ? 'dark-tiles' : 'light-tiles';
+      }
 
       if (userLoc && typeof userLoc.lat === 'number' && typeof userLoc.lng === 'number') {
         if (!userMarker) {

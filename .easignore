@@ -1,0 +1,20 @@
+# EAS Build ignore file at repo root (used by eas-cli when uploading from monorepo)
+node_modules/
+.git/
+.expo/
+.output/
+.tanstack/
+.nitro/
+.vercel/
+.vinxi/
+dist/
+dist-ssr/
+*.log
+.env
+.env.*
+!.env.example
+.gradle/
+mobile/android/.gradle/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties

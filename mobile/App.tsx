@@ -1,7 +1,9 @@
-import React, { Component, type ReactNode } from "react";
+import React, { Component, useEffect, type ReactNode } from "react";
 import { StatusBar, View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import * as Updates from "expo-updates";
 import { AppNavigator } from "./src/navigation/AppNavigator";
+import { ThemeProvider, useTheme } from "./src/theme/ThemeContext";
 
 interface Props {
   children: ReactNode;
@@ -83,13 +85,45 @@ const errorStyles = StyleSheet.create({
   },
 });
 
-export default function App() {
+function AppContent() {
+  const { isDark } = useTheme();
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle="light-content" />
+    <>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
       <RootErrorBoundary>
         <AppNavigator />
       </RootErrorBoundary>
+    </>
+  );
+}
+
+export default function App() {
+  useEffect(() => {
+    if (__DEV__ || !Updates.isEnabled) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const update = await Updates.checkForUpdateAsync();
+        if (update.isAvailable && !cancelled) {
+          await Updates.fetchUpdateAsync();
+          if (!cancelled) {
+            await Updates.reloadAsync();
+          }
+        }
+      } catch {
+        // Ignore network/offline update check failures; app continues with bundled/cached code
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
     </SafeAreaProvider>
   );
 }

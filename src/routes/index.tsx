@@ -15,13 +15,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Find EV charging stations across India. Search 48,200+ charging points by city, connector, power and live availability with instant Google Maps GPS directions.",
+          "Discover 8,000+ public EV charging stations across India. Search by city, connector type, and charging power (kW) with instant Google Maps GPS navigation.",
       },
       { property: "og:title", content: "EV Stations India — EV Charging Stations Across India" },
       {
         property: "og:description",
         content:
-          "Search EV charging stations in Delhi, Mumbai, Bengaluru, Hyderabad and 28 states with live availability, GPS tracking and Google Maps directions.",
+          "Search 8,000+ EV charging stations in Delhi, Mumbai, Bengaluru, Hyderabad, Chennai and cities across India with interactive maps and Google Maps directions.",
       },
     ],
   }),

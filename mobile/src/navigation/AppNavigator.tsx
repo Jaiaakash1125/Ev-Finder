@@ -1,35 +1,25 @@
-import React from "react";
-import { DarkTheme, NavigationContainer, type Theme } from "@react-navigation/native";
+import React, { useMemo } from "react";
+import { DarkTheme, DefaultTheme, NavigationContainer, type Theme } from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { Home, Map as MapIcon, List, Plug } from "lucide-react-native";
+import { Home, Map as MapIcon, List, Plug, Info } from "lucide-react-native";
 
-import { colors } from "../theme/theme";
+import { useTheme } from "../theme/ThemeContext";
 import type { MainTabParamList, RootStackParamList } from "./types";
 import { HomeScreen } from "../screens/HomeScreen";
 import { MapDiscoveryScreen } from "../screens/MapDiscoveryScreen";
 import { StationsScreen } from "../screens/StationsScreen";
 import { ConnectorsScreen } from "../screens/ConnectorsScreen";
 import { StationDetailScreen } from "../screens/StationDetailScreen";
+import { AboutSupportScreen } from "../screens/AboutSupportScreen";
+import { LegalInfoScreen } from "../screens/LegalInfoScreen";
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
-const navigationTheme: Theme = {
-  ...DarkTheme,
-  dark: true,
-  colors: {
-    ...DarkTheme.colors,
-    primary: colors.primary,
-    background: colors.background,
-    card: colors.backgroundSecondary,
-    text: colors.foreground,
-    border: colors.tabBarBorder,
-    notification: colors.accent,
-  },
-};
-
 function MainTabs() {
+  const { colors } = useTheme();
+
   return (
     <Tab.Navigator
       id="MainTabs"
@@ -83,11 +73,38 @@ function MainTabs() {
           tabBarIcon: ({ color, size }) => <Plug size={size} color={color} />,
         }}
       />
+      <Tab.Screen
+        name="About"
+        component={AboutSupportScreen}
+        options={{
+          tabBarLabel: "About",
+          tabBarIcon: ({ color, size }) => <Info size={size} color={color} />,
+        }}
+      />
     </Tab.Navigator>
   );
 }
 
 export const AppNavigator: React.FC = () => {
+  const { isDark, colors } = useTheme();
+
+  const navigationTheme = useMemo<Theme>(() => {
+    const base = isDark ? DarkTheme : DefaultTheme;
+    return {
+      ...base,
+      dark: isDark,
+      colors: {
+        ...base.colors,
+        primary: colors.primary,
+        background: colors.background,
+        card: colors.backgroundSecondary,
+        text: colors.foreground,
+        border: colors.tabBarBorder,
+        notification: colors.accent,
+      },
+    };
+  }, [isDark, colors]);
+
   return (
     <NavigationContainer theme={navigationTheme}>
       <Stack.Navigator
@@ -118,6 +135,22 @@ export const AppNavigator: React.FC = () => {
             title: route.params?.station?.name || "Station Details",
             headerBackTitle: "Back",
           })}
+        />
+        <Stack.Screen
+          name="AboutSupport"
+          component={AboutSupportScreen}
+          options={{
+            title: "About",
+            headerBackTitle: "Back",
+          }}
+        />
+        <Stack.Screen
+          name="LegalInfo"
+          component={LegalInfoScreen}
+          options={{
+            title: "Legal & Information",
+            headerBackTitle: "Back",
+          }}
         />
       </Stack.Navigator>
     </NavigationContainer>
