@@ -48,7 +48,7 @@ export function InfoPageShell({ badge, title, subtitle, children }: InfoPageShel
                     className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                       isActive
                         ? "bg-accent/15 text-accent border border-accent/40 font-bold"
-                        : "border border-border/70 bg-ink2/40 text-frost/80 hover:text-foreground hover:border-accent/40"
+                        : "border border-border/70 bg-ink2/40 text-frost hover:text-foreground hover:border-accent/40"
                     }`}
                   >
                     {tab.label}
@@ -65,7 +65,7 @@ export function InfoPageShell({ badge, title, subtitle, children }: InfoPageShel
                 {title}
               </h1>
               {subtitle ? (
-                <p className="mt-3 text-sm sm:text-base text-frost/85 leading-relaxed">
+                <p className="mt-3 text-sm sm:text-base text-frost leading-relaxed">
                   {subtitle}
                 </p>
               ) : null}

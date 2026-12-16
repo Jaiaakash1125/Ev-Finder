@@ -63,12 +63,12 @@ const StationCardMobileComponent: React.FC<StationCardMobileProps> = ({
           style={[
             styles.networkBadge,
             {
-              backgroundColor: "rgba(0, 242, 254, 0.1)",
-              borderColor: "rgba(0, 242, 254, 0.25)",
+              backgroundColor: colors.backgroundInput,
+              borderColor: colors.border,
             },
           ]}
         >
-          <Zap size={12} color="#00f2fe" />
+          <Zap size={12} color={colors.accent} />
           <Text style={[styles.networkText, { color: colors.accent }]} numberOfLines={1}>
             {station.network}
           </Text>
@@ -153,7 +153,7 @@ const StationCardMobileComponent: React.FC<StationCardMobileProps> = ({
               style={[
                 styles.connectorBadge,
                 {
-                  backgroundColor: "rgba(255, 255, 255, 0.05)",
+                  backgroundColor: colors.backgroundInput,
                   borderColor: colors.borderSubtle,
                 },
               ]}
@@ -171,8 +171,8 @@ const StationCardMobileComponent: React.FC<StationCardMobileProps> = ({
           }}
           activeOpacity={0.8}
         >
-          <Navigation size={13} color="#020617" />
-          <Text style={styles.navButtonText}>Directions</Text>
+          <Navigation size={13} color={colors.accentForeground} />
+          <Text style={[styles.navButtonText, { color: colors.accentForeground }]}>Directions</Text>
         </TouchableOpacity>
       </View>
     </TouchableOpacity>

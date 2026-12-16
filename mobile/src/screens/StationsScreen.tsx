@@ -471,9 +471,9 @@ export const StationsScreen: React.FC = () => {
             activeOpacity={0.8}
           >
             {locating ? (
-              <ActivityIndicator size="small" color={nearMe ? "#020617" : colors.accent} />
+              <ActivityIndicator size="small" color={nearMe ? colors.accentForeground : colors.accent} />
             ) : (
-              <LocateFixed size={14} color={nearMe ? "#020617" : colors.accent} />
+              <LocateFixed size={14} color={nearMe ? colors.accentForeground : colors.accent} />
             )}
             <Text style={[styles.nearMeText, nearMe && styles.nearMeTextActive]}>
               Near me
@@ -737,7 +737,7 @@ const createStyles = (colors: AppThemeColors) => StyleSheet.create({
     color: colors.accent,
   },
   nearMeTextActive: {
-    color: "#020617",
+    color: colors.accentForeground,
   },
   clearAllBtn: {
     paddingHorizontal: spacing.sm + 2,

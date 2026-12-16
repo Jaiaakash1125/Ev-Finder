@@ -168,7 +168,7 @@ export function FunnyEvAnimation() {
       <div className="flex items-center justify-between pb-2.5 border-b border-[#00ff87]/20 text-xs">
         <div className="flex items-center gap-2">
           <span className="size-2.5 rounded-full bg-[#00ff87] animate-ping" />
-          <span className="font-display font-black text-foreground tracking-tight text-sm">
+          <span className="font-display font-black text-white tracking-tight text-sm">
             ⚡ Desi EV Simulator 2.0
           </span>
           <span
@@ -243,7 +243,7 @@ export function FunnyEvAnimation() {
           }`}
         >
           {/* Overhead Battery & Emoji Status */}
-          <div className="mb-0.5 flex items-center gap-1 text-[10px] font-black px-1.5 py-0.5 rounded-full bg-black/80 border border-[#00ff87]/40 text-foreground shadow-lg">
+          <div className="mb-0.5 flex items-center gap-1 text-[10px] font-black px-1.5 py-0.5 rounded-full bg-black/80 border border-[#00ff87]/40 text-white shadow-lg">
             {vehicleState === "turbo" && "⚡🔥 150kW!"}
             {vehicleState === "charging" && "⚡ Plugg'd In!"}
             {vehicleState === "panic" && "😱 1% Low!"}
@@ -366,7 +366,7 @@ export function FunnyEvAnimation() {
       <div className="grid grid-cols-4 gap-1.5 pt-1 text-[11px] font-extrabold">
         <button
           onClick={triggerTurbo}
-          className="rounded-xl border border-[#00ff87]/50 bg-gradient-to-r from-[#00ff87]/30 to-[#ff007f]/30 py-2 text-foreground hover:scale-102 active:scale-98 transition flex flex-col items-center justify-center gap-0.5 shadow-md shadow-[#00ff87]/20"
+          className="rounded-xl border border-[#00ff87]/50 bg-gradient-to-r from-[#00ff87]/30 to-[#ff007f]/30 py-2 text-white hover:scale-102 active:scale-98 transition flex flex-col items-center justify-center gap-0.5 shadow-md shadow-[#00ff87]/20"
         >
           <span className="text-sm">🚀</span>
           <span>Turbo!</span>

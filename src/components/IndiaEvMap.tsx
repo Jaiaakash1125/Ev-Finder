@@ -310,7 +310,7 @@ export function IndiaEvMap({
     if (!stationList || stationList.length === 0) return;
 
     const isLight = currentTheme === "light";
-    const accentColor = isLight ? "#0284c7" : "#38bdf8";
+    const accentColor = isLight ? "#075985" : "#38bdf8";
 
     // 1. Get current map bounding box (with 15% padding for smooth panning)
     let visibleStations = stationList;
@@ -393,13 +393,13 @@ export function IndiaEvMap({
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; background: ${isLight ? "rgba(15,23,42,0.05)" : "rgba(14,165,233,0.08)"}; padding: 10px 12px; border-radius: 12px; border: 1px solid ${isLight ? "rgba(15,23,42,0.1)" : "rgba(56,189,248,0.2)"};">
             <div>
-              <div style="font-size: 11px; text-transform: uppercase; color: ${isLight ? "#64748b" : "#94a3b8"}; font-weight: 700;">Total Ports</div>
+              <div style="font-size: 11px; text-transform: uppercase; color: ${isLight ? "#475569" : "#94a3b8"}; font-weight: 700;">Total Ports</div>
               <div style="font-size: 15px; font-weight: 800; color: ${accentColor}; margin-top: 2px;">
                 🔌 ${station.totalPorts} Ports
               </div>
             </div>
             <div>
-              <div style="font-size: 11px; text-transform: uppercase; color: ${isLight ? "#64748b" : "#94a3b8"}; font-weight: 700;">Max Power</div>
+              <div style="font-size: 11px; text-transform: uppercase; color: ${isLight ? "#475569" : "#94a3b8"}; font-weight: 700;">Max Power</div>
               <div style="font-size: 15px; font-weight: 800; color: ${accentColor}; margin-top: 2px;">
                 ⚡ ${station.maxPowerKw} kW
               </div>
@@ -490,7 +490,7 @@ export function IndiaEvMap({
             });
 
             const marker = L.marker(coords, { icon: userIcon })
-              .bindPopup("<div style='padding: 8px 12px; font-weight: 700; color: #0284c7;'>📍 Your Location</div>")
+              .bindPopup("<div style='padding: 8px 12px; font-weight: 700; color: #075985;'>📍 Your Location</div>")
               .addTo(mapInstanceRef.current);
 
             userMarkerRef.current = marker;
@@ -616,7 +616,7 @@ export function IndiaEvMap({
                 );
               })}
             </select>
-            <div className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-frost/60 text-[10px]">
+            <div className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-frost text-[10px]">
               ▼
             </div>
           </div>
@@ -726,11 +726,11 @@ export function IndiaEvMap({
 
       {/* Error message toast */}
       {locationError && (
-        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-[500] rounded-xl border border-destructive/40 bg-destructive/20 backdrop-blur-md px-4 py-2 text-xs text-destructive-foreground shadow-lg flex items-center gap-2">
+        <div className="absolute top-16 left-1/2 -translate-x-1/2 z-[500] rounded-xl border border-destructive/40 bg-destructive/95 backdrop-blur-md px-4 py-2 text-xs text-destructive-foreground shadow-lg flex items-center gap-2">
           <span>⚠️ {locationError}</span>
           <button
             onClick={() => setLocationError(null)}
-            className="ml-2 font-bold text-frost hover:text-foreground"
+            className="ml-2 font-bold text-destructive-foreground/90 hover:text-destructive-foreground"
           >
             ×
           </button>

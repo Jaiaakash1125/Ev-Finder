@@ -54,7 +54,7 @@ function SupportPage() {
                   <span>Request Review Deletion</span>
                 </a>
               </div>
-              <p className="text-[11px] text-frost/75">{APP_CONFIG.supportEmailNote}</p>
+              <p className="text-[11px] text-frost">{APP_CONFIG.supportEmailNote}</p>
             </div>
           ) : (
             <div className="rounded-xl border border-warn/40 bg-warn/10 p-3.5 flex items-start gap-2.5 text-xs">
@@ -75,7 +75,7 @@ function SupportPage() {
         </div>
 
         <div className="rounded-2xl border border-border bg-ink2/45 p-5 space-y-2.5">
-          <div className="flex items-center gap-2 text-emerald-400 font-display font-bold">
+          <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-display font-bold">
             <Globe className="size-5" />
             <h2>Official Website</h2>
           </div>
@@ -108,7 +108,7 @@ function SupportPage() {
               className="rounded-2xl border border-border/80 bg-ink2/35 p-4 space-y-1.5"
             >
               <h3 className="font-display text-sm font-bold text-foreground">{topic.title}</h3>
-              <p className="text-xs leading-relaxed text-frost/85">{topic.description}</p>
+              <p className="text-xs leading-relaxed text-frost">{topic.description}</p>
             </div>
           ))}
         </div>
@@ -119,7 +119,7 @@ function SupportPage() {
 
       {/* Related Legal Links */}
       <section className="flex flex-wrap items-center gap-3 text-xs pt-2 border-t border-border/60">
-        <span className="text-frost/75 font-semibold">Related Policies:</span>
+        <span className="text-frost font-semibold">Related Policies:</span>
         <Link to="/privacy-policy" className="text-accent hover:underline font-semibold">
           Privacy Policy
         </Link>

@@ -32,7 +32,7 @@ export function StationCard({ station, onSelect }: StationCardProps) {
       <h3 className="mt-3 font-display text-xl font-black text-foreground group-hover:text-accent transition leading-snug">
         {station.name}
       </h3>
-      <p className="mt-1.5 text-xs sm:text-sm text-frost/80 line-clamp-2 leading-relaxed">
+      <p className="mt-1.5 text-xs sm:text-sm text-frost line-clamp-2 leading-relaxed">
         {station.address}
       </p>
 

@@ -289,7 +289,7 @@ export function ConnectorGuidePage() {
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight">
             EV Connector & Plug Guide <span className="text-charge-gradient">India</span>
           </h1>
-          <p className="mt-3 text-base sm:text-lg text-frost/70 leading-relaxed max-w-2xl">
+          <p className="mt-3 text-base sm:text-lg text-frost leading-relaxed max-w-2xl">
             Understand every electric vehicle charging port standard across 2-wheelers, 4-wheelers, and commercial fleets in India — with pinout diagrams, real pictures, power ratings, and vehicle compatibility.
           </p>
         </div>
@@ -311,7 +311,7 @@ export function ConnectorGuidePage() {
                 className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
                   selectedCategory === tab.id
                     ? "bg-accent text-accent-foreground border border-accent shadow-md shadow-accent/20"
-                    : "border border-border/80 bg-ink2/50 text-frost/70 hover:text-foreground hover:bg-ink2"
+                    : "border border-border/80 bg-ink2/50 text-frost hover:text-foreground hover:bg-ink2"
                 }`}
               >
                 {tab.label}
@@ -326,13 +326,13 @@ export function ConnectorGuidePage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by car, scooter, or plug..."
-              className="w-full rounded-full border border-border bg-ink2/70 px-4 py-2 pl-9 text-xs font-semibold text-foreground placeholder:text-frost/50 focus:border-accent focus:outline-none backdrop-blur-md"
+              className="w-full rounded-full border border-border bg-ink2/70 px-4 py-2 pl-9 text-xs font-semibold text-foreground placeholder:text-frost focus:border-accent focus:outline-none backdrop-blur-md"
             />
-            <span className="absolute left-3 top-2.5 text-xs text-frost/50">🔍</span>
+            <span className="absolute left-3 top-2.5 text-xs text-frost">🔍</span>
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-2 text-xs text-frost/60 hover:text-foreground"
+                className="absolute right-3 top-2 text-xs text-frost hover:text-foreground"
               >
                 ✕
               </button>
@@ -362,12 +362,12 @@ export function ConnectorGuidePage() {
                   <span
                     className={`rounded-full px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider backdrop-blur-md shadow-md ${
                       c.category === "dc_fast"
-                        ? "bg-accent/90 text-accent-foreground border border-accent/40"
+                        ? "bg-accent text-accent-foreground border border-accent/40"
                         : c.category === "ac_normal"
-                        ? "bg-emerald-500/90 text-white border border-emerald-400/40"
+                        ? "bg-emerald-700/95 text-white border border-emerald-500/40"
                         : c.category === "light_ev"
-                        ? "bg-amber-500/90 text-white border border-amber-400/40"
-                        : "bg-blue-500/90 text-white border border-blue-400/40"
+                        ? "bg-amber-800/95 text-white border border-amber-500/40"
+                        : "bg-blue-700/95 text-white border border-blue-500/40"
                     }`}
                   >
                     {c.category === "dc_fast"
@@ -391,41 +391,41 @@ export function ConnectorGuidePage() {
                   <h2 className="font-display text-xl font-bold tracking-tight text-foreground group-hover:text-accent transition">
                     {c.name}
                   </h2>
-                  <p className="text-xs font-semibold text-frost/60 mt-0.5">{c.codeName}</p>
+                  <p className="text-xs font-semibold text-frost mt-0.5">{c.codeName}</p>
                 </div>
               </div>
 
               {/* Summary Description */}
-              <p className="mt-3 text-xs text-frost/80 leading-relaxed line-clamp-3">
+              <p className="mt-3 text-xs text-frost leading-relaxed line-clamp-3">
                 {c.summary}
               </p>
 
               {/* Key Specs Matrix */}
               <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-ink2/60 p-3 text-[11px] border border-border/50">
                 <div>
-                  <span className="text-frost/50 block text-[10px] uppercase font-bold">Speed Rating</span>
+                  <span className="text-frost block text-[10px] uppercase font-bold">Speed Rating</span>
                   <span className="font-bold text-foreground">{c.typicalChargeTime}</span>
                 </div>
                 <div>
-                  <span className="text-frost/50 block text-[10px] uppercase font-bold">Voltage Range</span>
+                  <span className="text-frost block text-[10px] uppercase font-bold">Voltage Range</span>
                   <span className="font-bold text-foreground">{c.voltageRange}</span>
                 </div>
                 <div>
-                  <span className="text-frost/50 block text-[10px] uppercase font-bold">Max Current</span>
+                  <span className="text-frost block text-[10px] uppercase font-bold">Max Current</span>
                   <span className="font-bold text-foreground">{c.maxCurrent}</span>
                 </div>
                 <div>
-                  <span className="text-frost/50 block text-[10px] uppercase font-bold">India Adoption</span>
+                  <span className="text-frost block text-[10px] uppercase font-bold">India Adoption</span>
                   <span className="font-bold text-accent">{c.popularityInIndia}</span>
                 </div>
               </div>
 
               {/* Compatible Vehicles Snippet */}
               <div className="mt-4 flex-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-frost/60 block mb-1.5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-frost block mb-1.5">
                   Top Compatible Vehicles:
                 </span>
-                <ul className="space-y-1 text-xs text-frost/90">
+                <ul className="space-y-1 text-xs text-frost">
                   {c.compatibleVehicles.slice(0, 3).map((veh, idx) => (
                     <li key={idx} className="flex items-center gap-1.5 truncate">
                       <span className="text-accent text-[10px]">✔</span>
@@ -433,7 +433,7 @@ export function ConnectorGuidePage() {
                     </li>
                   ))}
                   {c.compatibleVehicles.length > 3 && (
-                    <li className="text-[11px] text-accent/80 font-bold">
+                    <li className="text-[11px] text-accent font-bold">
                       + {c.compatibleVehicles.length - 3} more models
                     </li>
                   )}
@@ -466,7 +466,7 @@ export function ConnectorGuidePage() {
             <h2 className="font-display text-2xl sm:text-3xl font-black tracking-tight text-foreground">
               EV Connector Comparison Matrix
             </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-frost/70">
+            <p className="mt-1.5 text-xs sm:text-sm text-frost">
               Quick reference for Indian EV owners, commercial fleet drivers, and charging station installers.
             </p>
           </div>
@@ -474,7 +474,7 @@ export function ConnectorGuidePage() {
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-border bg-ink2/50 text-frost/60 text-[11px] uppercase tracking-wider font-bold">
+                <tr className="border-b border-border bg-ink2/50 text-frost text-[11px] uppercase tracking-wider font-bold">
                   <th className="py-3 px-4">Connector Type</th>
                   <th className="py-3 px-4">Power Type</th>
                   <th className="py-3 px-4">Max Output</th>
@@ -494,7 +494,7 @@ export function ConnectorGuidePage() {
                       />
                       <div>
                         <div className="text-foreground">{c.name}</div>
-                        <div className="text-[10px] text-frost/50 font-normal">{c.codeName}</div>
+                        <div className="text-[10px] text-frost font-normal">{c.codeName}</div>
                       </div>
                     </td>
                     <td className="py-3.5 px-4">
@@ -503,8 +503,8 @@ export function ConnectorGuidePage() {
                       </span>
                     </td>
                     <td className="py-3.5 px-4 font-black text-accent">{c.maxPowerKw} kW</td>
-                    <td className="py-3.5 px-4 text-frost/80">{c.typicalChargeTime}</td>
-                    <td className="py-3.5 px-4 text-frost/80 max-w-xs truncate">{c.compatibleVehicles[0]}</td>
+                    <td className="py-3.5 px-4 text-frost">{c.typicalChargeTime}</td>
+                    <td className="py-3.5 px-4 text-frost max-w-xs truncate">{c.compatibleVehicles[0]}</td>
                     <td className="py-3.5 px-4">
                       <Link
                         to="/stations"
@@ -527,7 +527,7 @@ export function ConnectorGuidePage() {
             <h3 className="font-display text-lg font-bold text-foreground flex items-center gap-2">
               <span className="text-accent">❓</span> Which connector does my EV use?
             </h3>
-            <p className="mt-2 text-xs text-frost/70 leading-relaxed">
+            <p className="mt-2 text-xs text-frost leading-relaxed">
               Nearly all 4-wheeler EVs sold in India since 2021 (Tata Nexon/Punch/Curvv, Mahindra XUV400, MG ZS EV/Windsor, Hyundai, BYD) use the <strong>CCS2</strong> standard for DC fast charging and <strong>Type 2</strong> for home/destination AC charging. Electric 2-wheelers use either the BIS <strong>LECCS</strong> standard (Ather, Vida) or standard <strong>15A home sockets</strong> (Ola, TVS, Chetak).
             </p>
           </div>
@@ -536,7 +536,7 @@ export function ConnectorGuidePage() {
             <h3 className="font-display text-lg font-bold text-foreground flex items-center gap-2">
               <span className="text-accent">⚡</span> What is the difference between AC and DC charging?
             </h3>
-            <p className="mt-2 text-xs text-frost/70 leading-relaxed">
+            <p className="mt-2 text-xs text-frost leading-relaxed">
               <strong>AC Charging</strong> supplies alternating current to the vehicle's onboard charger (OBC), which converts it to DC to fill the battery (ideal for gentle overnight charging). <strong>DC Fast Charging</strong> bypasses the vehicle's onboard converter and pumps direct current straight into the high-voltage battery at up to 350 kW speeds.
             </p>
           </div>
@@ -558,7 +558,7 @@ export function ConnectorGuidePage() {
             {/* Modal Close Button */}
             <button
               onClick={() => setActiveModalConnector(null)}
-              className="absolute top-5 right-5 grid size-9 place-items-center rounded-full bg-ink2 hover:bg-ink2/80 text-frost/70 hover:text-foreground border border-border transition"
+              className="absolute top-5 right-5 grid size-9 place-items-center rounded-full bg-ink2 hover:bg-ink2/80 text-frost hover:text-foreground border border-border transition"
             >
               ✕
             </button>
@@ -577,17 +577,17 @@ export function ConnectorGuidePage() {
                 <h3 className="font-display text-2xl font-black text-foreground mt-2">
                   {activeModalConnector.name}
                 </h3>
-                <p className="text-xs text-frost/60 font-semibold">{activeModalConnector.codeName}</p>
+                <p className="text-xs text-frost font-semibold">{activeModalConnector.codeName}</p>
                 <div className="mt-3 flex items-center gap-3 text-xs">
                   <span className="font-bold text-accent">⚡ Max {activeModalConnector.maxPowerKw} kW</span>
-                  <span className="text-frost/40">|</span>
-                  <span className="text-frost/80">{activeModalConnector.typicalChargeTime}</span>
+                  <span className="text-frost">|</span>
+                  <span className="text-frost">{activeModalConnector.typicalChargeTime}</span>
                 </div>
               </div>
             </div>
 
             {/* Description */}
-            <div className="mt-6 space-y-4 text-xs text-frost/80 leading-relaxed border-t border-border/60 pt-4">
+            <div className="mt-6 space-y-4 text-xs text-frost leading-relaxed border-t border-border/60 pt-4">
               <div>
                 <h4 className="font-bold uppercase tracking-wider text-foreground text-[11px] mb-1">
                   Overview & Engineering Standard
@@ -623,16 +623,16 @@ export function ConnectorGuidePage() {
               {/* Pros & Cons */}
               <div className="grid sm:grid-cols-2 gap-4 pt-2">
                 <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/20 p-3.5">
-                  <span className="text-emerald-400 font-bold text-xs block mb-1.5">Key Advantages</span>
-                  <ul className="space-y-1 text-[11px] text-frost/90">
+                  <span className="text-emerald-800 dark:text-emerald-400 font-bold text-xs block mb-1.5">Key Advantages</span>
+                  <ul className="space-y-1 text-[11px] text-frost">
                     {activeModalConnector.pros.map((p, idx) => (
                       <li key={idx}>+ {p}</li>
                     ))}
                   </ul>
                 </div>
                 <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-3.5">
-                  <span className="text-amber-400 font-bold text-xs block mb-1.5">Limitations / Tradeoffs</span>
-                  <ul className="space-y-1 text-[11px] text-frost/90">
+                  <span className="text-amber-800 dark:text-amber-400 font-bold text-xs block mb-1.5">Limitations / Tradeoffs</span>
+                  <ul className="space-y-1 text-[11px] text-frost">
                     {activeModalConnector.cons.map((c, idx) => (
                       <li key={idx}>- {c}</li>
                     ))}

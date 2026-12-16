@@ -196,7 +196,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                         <Text
                           style={[
                             styles.chipText,
-                            { color: active ? "#020617" : colors.foreground },
+                            { color: active ? colors.accentForeground : colors.foreground },
                             active && styles.boldText,
                           ]}
                         >
@@ -231,7 +231,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                       <Text
                         style={[
                           styles.chipText,
-                          { color: active ? "#020617" : colors.foreground },
+                          { color: active ? colors.accentForeground : colors.foreground },
                           active && styles.boldText,
                         ]}
                       >
@@ -270,7 +270,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                       <Text
                         style={[
                           styles.chipText,
-                          { color: active ? "#020617" : colors.foreground },
+                          { color: active ? colors.accentForeground : colors.foreground },
                           active && styles.boldText,
                         ]}
                       >
@@ -312,7 +312,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                       <Text
                         style={[
                           styles.chipText,
-                          { color: active ? "#020617" : colors.foreground },
+                          { color: active ? colors.accentForeground : colors.foreground },
                           active && styles.boldText,
                         ]}
                       >
@@ -344,7 +344,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                   <Text
                     style={[
                       styles.chipText,
-                      { color: localFilters.network === null ? "#020617" : colors.foreground },
+                      { color: localFilters.network === null ? colors.accentForeground : colors.foreground },
                       localFilters.network === null && styles.boldText,
                     ]}
                   >
@@ -375,7 +375,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
                       <Text
                         style={[
                           styles.chipText,
-                          { color: active ? "#020617" : colors.foreground },
+                          { color: active ? colors.accentForeground : colors.foreground },
                           active && styles.boldText,
                         ]}
                       >
@@ -404,7 +404,7 @@ export const FilterModal: React.FC<FilterModalProps> = ({
               onPress={handleApply}
               activeOpacity={0.85}
             >
-              <Text style={styles.applyBtnText}>
+              <Text style={[styles.applyBtnText, { color: colors.accentForeground }]}>
                 {typeof totalMatchingStations === "number"
                   ? `Apply Filters (${totalMatchingStations.toLocaleString()})`
                   : "Apply Filters"}
@@ -464,7 +464,6 @@ const styles = StyleSheet.create({
   closeBtn: {
     padding: 6,
     borderRadius: radius.full,
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
   },
   scrollBody: {
     marginTop: spacing.md,

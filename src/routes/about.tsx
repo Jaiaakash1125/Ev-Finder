@@ -93,7 +93,7 @@ function AboutPage() {
         </div>
         <div className="space-y-3 text-center md:text-left">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/40 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-800 dark:text-emerald-400">
               <Sparkles className="size-3.5" />
               {APP_CONFIG.tagline}
             </span>
@@ -124,22 +124,22 @@ function AboutPage() {
             <p className="text-sm leading-relaxed text-foreground/90">{ABOUT_CONTENT.mission}</p>
           </div>
 
-          <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-6 space-y-2.5">
-            <div className="inline-flex items-center gap-2 text-emerald-400 font-display font-bold text-lg">
+          <div className="rounded-2xl border border-emerald-600/30 bg-emerald-500/[0.06] p-6 space-y-2.5">
+            <div className="inline-flex items-center gap-2 text-emerald-800 dark:text-emerald-400 font-display font-bold text-lg">
               <Sparkles className="size-5" />
               <h2>Our Vision</h2>
             </div>
             <p className="text-sm leading-relaxed text-foreground/90">{ABOUT_CONTENT.vision}</p>
           </div>
         </div>
-        <p className="text-xs text-frost/70">{ABOUT_CONTENT.missionVisionNote}</p>
+        <p className="text-xs text-frost">{ABOUT_CONTENT.missionVisionNote}</p>
       </section>
 
       {/* Verified Application Features */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-2xl font-black text-foreground">Application Features</h2>
-          <span className="text-xs text-frost/75">
+          <span className="text-xs text-frost">
             Showing verified capabilities implemented on the platform
           </span>
         </div>
@@ -156,12 +156,12 @@ function AboutPage() {
                 </div>
                 <h3 className="font-display text-sm font-bold text-foreground">{feature.title}</h3>
               </div>
-              <p className="text-xs leading-relaxed text-frost/85">{feature.description}</p>
+              <p className="text-xs leading-relaxed text-frost">{feature.description}</p>
             </div>
           ))}
         </div>
 
-        <p className="text-xs text-frost/75 rounded-xl border border-border/70 bg-ink2/30 px-4 py-2.5">
+        <p className="text-xs text-frost rounded-xl border border-border/70 bg-ink2/30 px-4 py-2.5">
           Note: EV Stations India is a charging station discovery and navigation directory.
           Displayed port counts, tariff estimates, ratings, and status badges in the base directory
           are representative sample values rather than live charger telemetry, reservations, or
@@ -187,7 +187,7 @@ function AboutPage() {
               <h3 className="font-display text-sm font-extrabold tracking-wide text-foreground truncate">
                 {member.name}
               </h3>
-              <p className="text-xs font-medium text-frost/80 mt-0.5">{member.designation}</p>
+              <p className="text-xs font-medium text-frost mt-0.5">{member.designation}</p>
             </div>
           ))}
         </div>
@@ -206,7 +206,7 @@ function AboutPage() {
                 {MENTOR_INFO.name}
               </h3>
               <p className="text-sm font-semibold text-accent">{MENTOR_INFO.designation}</p>
-              <p className="text-xs font-medium text-frost/85">{MENTOR_INFO.organization}</p>
+              <p className="text-xs font-medium text-frost">{MENTOR_INFO.organization}</p>
             </div>
           </div>
           <p className="text-sm leading-relaxed text-foreground/90">
@@ -240,15 +240,15 @@ function AboutPage() {
 
         <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
           <div className="border-b border-border/50 pb-2">
-            <dt className="text-xs uppercase tracking-wider text-frost/70">Application Name</dt>
+            <dt className="text-xs uppercase tracking-wider text-frost">Application Name</dt>
             <dd className="font-semibold text-foreground mt-0.5">{APP_CONFIG.appName}</dd>
           </div>
           <div className="border-b border-border/50 pb-2">
-            <dt className="text-xs uppercase tracking-wider text-frost/70">Version</dt>
+            <dt className="text-xs uppercase tracking-wider text-frost">Version</dt>
             <dd className="font-semibold text-foreground mt-0.5">{APP_CONFIG.version}</dd>
           </div>
           <div className="border-b border-border/50 pb-2">
-            <dt className="text-xs uppercase tracking-wider text-frost/70">Official Website</dt>
+            <dt className="text-xs uppercase tracking-wider text-frost">Official Website</dt>
             <dd className="mt-0.5">
               <a
                 href={APP_CONFIG.officialWebsite}
@@ -262,26 +262,26 @@ function AboutPage() {
             </dd>
           </div>
           <div className="border-b border-border/50 pb-2">
-            <dt className="text-xs uppercase tracking-wider text-frost/70">Developed By</dt>
+            <dt className="text-xs uppercase tracking-wider text-frost">Developed By</dt>
             <dd className="font-semibold text-foreground mt-0.5">EV Stations India Team</dd>
           </div>
           <div className="border-b border-border/50 pb-2">
-            <dt className="text-xs uppercase tracking-wider text-frost/70">Project Mentor</dt>
+            <dt className="text-xs uppercase tracking-wider text-frost">Project Mentor</dt>
             <dd className="font-semibold text-foreground mt-0.5">{MENTOR_INFO.name}</dd>
           </div>
           <div className="border-b border-border/50 pb-2">
-            <dt className="text-xs uppercase tracking-wider text-frost/70">Industry Guidance</dt>
+            <dt className="text-xs uppercase tracking-wider text-frost">Industry Guidance</dt>
             <dd className="font-semibold text-foreground mt-0.5">PPP Infotech</dd>
           </div>
           <div className="border-b border-border/50 pb-2">
-            <dt className="text-xs uppercase tracking-wider text-frost/70">Academic Background</dt>
+            <dt className="text-xs uppercase tracking-wider text-frost">Academic Background</dt>
             <dd className="font-semibold text-foreground mt-0.5">
               {ACADEMIC_BACKGROUND.institution}
             </dd>
           </div>
           <div className="border-b border-border/50 pb-2">
-            <dt className="text-xs uppercase tracking-wider text-frost/70">Public Release Date</dt>
-            <dd className="font-semibold text-frost/80 mt-0.5">
+            <dt className="text-xs uppercase tracking-wider text-frost">Public Release Date</dt>
+            <dd className="font-semibold text-frost mt-0.5">
               {APP_CONFIG.confirmedReleaseDate ?? "Pending confirmation"}
             </dd>
           </div>

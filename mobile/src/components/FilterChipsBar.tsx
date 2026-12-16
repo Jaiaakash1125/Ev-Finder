@@ -45,11 +45,11 @@ export const FilterChipsBar: React.FC<FilterChipsBarProps> = ({
           onPress={onToggleFastDc}
           activeOpacity={0.7}
         >
-          <Zap size={14} color={onlyFastDc ? "#020617" : colors.primary} />
+          <Zap size={14} color={onlyFastDc ? colors.accentForeground : colors.primary} />
           <Text
             style={[
               styles.chipText,
-              { color: onlyFastDc ? "#020617" : colors.foregroundMuted },
+              { color: onlyFastDc ? colors.accentForeground : colors.foregroundMuted },
               onlyFastDc && styles.boldText,
             ]}
           >
@@ -69,11 +69,11 @@ export const FilterChipsBar: React.FC<FilterChipsBarProps> = ({
           onPress={onToggleAvailable}
           activeOpacity={0.7}
         >
-          <CheckCircle2 size={14} color={onlyAvailable ? "#020617" : colors.success} />
+          <CheckCircle2 size={14} color={onlyAvailable ? colors.accentForeground : colors.success} />
           <Text
             style={[
               styles.chipText,
-              { color: onlyAvailable ? "#020617" : colors.foregroundMuted },
+              { color: onlyAvailable ? colors.accentForeground : colors.foregroundMuted },
               onlyAvailable && styles.boldText,
             ]}
           >
@@ -96,7 +96,7 @@ export const FilterChipsBar: React.FC<FilterChipsBarProps> = ({
           <Text
             style={[
               styles.chipText,
-              { color: selectedConnector === "CCS2" ? "#020617" : colors.foregroundMuted },
+              { color: selectedConnector === "CCS2" ? colors.accentForeground : colors.foregroundMuted },
               selectedConnector === "CCS2" && styles.boldText,
             ]}
           >
@@ -119,7 +119,7 @@ export const FilterChipsBar: React.FC<FilterChipsBarProps> = ({
           <Text
             style={[
               styles.chipText,
-              { color: selectedConnector === "Type 2" ? "#020617" : colors.foregroundMuted },
+              { color: selectedConnector === "Type 2" ? colors.accentForeground : colors.foregroundMuted },
               selectedConnector === "Type 2" && styles.boldText,
             ]}
           >
@@ -136,7 +136,7 @@ export const FilterChipsBar: React.FC<FilterChipsBarProps> = ({
               style={[
                 styles.cityChip,
                 {
-                  backgroundColor: isActive ? "rgba(56, 189, 248, 0.15)" : colors.backgroundInput,
+                  backgroundColor: isActive ? colors.backgroundInput : colors.backgroundCardSolid,
                   borderColor: isActive ? colors.primary : colors.borderSubtle,
                 },
               ]}

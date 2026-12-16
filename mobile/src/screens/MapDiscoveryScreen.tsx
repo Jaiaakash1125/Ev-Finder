@@ -546,16 +546,35 @@ export const MapDiscoveryScreen: React.FC = () => {
           </View>
 
           {loading ? (
-            <View style={styles.loadingPill}>
-              <ActivityIndicator size="small" color={colors.accent} />
-              <Text style={styles.loadingPillText}>Loading stations...</Text>
+            <View
+              style={[
+                styles.loadingPill,
+                { backgroundColor: colors.backgroundCard, borderColor: colors.border },
+              ]}
+            >
+              <ActivityIndicator size="small" color={colors.primary} />
+              <Text style={[styles.loadingPillText, { color: colors.foreground }]}>
+                Loading stations...
+              </Text>
             </View>
           ) : !error && stations.length === 0 ? (
-            <View style={styles.emptyPill}>
-              <Text style={styles.loadingPillText}>No stations found in this area</Text>
+            <View
+              style={[
+                styles.emptyPill,
+                { backgroundColor: colors.backgroundCard, borderColor: colors.border },
+              ]}
+            >
+              <Text style={[styles.loadingPillText, { color: colors.foreground }]}>
+                No stations found in this area
+              </Text>
               {activeFilterCount > 0 || searchQuery.trim().length > 0 ? (
-                <TouchableOpacity onPress={handleResetFilters} style={styles.emptyResetBtn}>
-                  <Text style={styles.emptyResetText}>Reset</Text>
+                <TouchableOpacity
+                  onPress={handleResetFilters}
+                  style={[styles.emptyResetBtn, { backgroundColor: colors.primary }]}
+                >
+                  <Text style={[styles.emptyResetText, { color: colors.accentForeground }]}>
+                    Reset
+                  </Text>
                 </TouchableOpacity>
               ) : null}
             </View>

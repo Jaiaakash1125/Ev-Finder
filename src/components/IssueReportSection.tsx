@@ -45,7 +45,7 @@ export function IssueReportSection() {
     >
       <div className="space-y-1.5">
         <h2 className="font-display text-2xl font-extrabold text-foreground">Report an Issue</h2>
-        <p className="text-sm text-frost/85">
+        <p className="text-sm text-frost">
           Select an issue category below to prepare an email report using your device&rsquo;s mail
           application. No issue reports are stored in a tracking database.
         </p>
@@ -72,7 +72,7 @@ export function IssueReportSection() {
         <div className="space-y-2">
           <label
             htmlFor="issue-category"
-            className="block text-xs font-bold uppercase tracking-wider text-frost/80"
+            className="block text-xs font-bold uppercase tracking-wider text-frost"
           >
             Issue Category
           </label>
@@ -92,7 +92,7 @@ export function IssueReportSection() {
             ))}
           </select>
           {selectedCategory ? (
-            <p className="text-xs text-frost/75">{selectedCategory.description}</p>
+            <p className="text-xs text-frost">{selectedCategory.description}</p>
           ) : null}
         </div>
 
@@ -100,7 +100,7 @@ export function IssueReportSection() {
           <div className="space-y-1.5">
             <label
               htmlFor="issue-station"
-              className="block text-xs font-bold uppercase tracking-wider text-frost/80"
+              className="block text-xs font-bold uppercase tracking-wider text-frost"
             >
               Station Name (Optional)
             </label>
@@ -113,13 +113,13 @@ export function IssueReportSection() {
                 setDraftPrepared(false);
               }}
               placeholder="e.g. Tata Power EZ Charge"
-              className="w-full rounded-xl border border-border bg-background/80 px-3.5 py-2.5 text-sm text-foreground placeholder:text-frost/40 focus:outline-none focus:ring-2 focus:ring-accent"
+              className="w-full rounded-xl border border-border bg-background/80 px-3.5 py-2.5 text-sm text-foreground placeholder:text-frost focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
           <div className="space-y-1.5">
             <label
               htmlFor="issue-city"
-              className="block text-xs font-bold uppercase tracking-wider text-frost/80"
+              className="block text-xs font-bold uppercase tracking-wider text-frost"
             >
               City / Region (Optional)
             </label>
@@ -132,7 +132,7 @@ export function IssueReportSection() {
                 setDraftPrepared(false);
               }}
               placeholder="e.g. Chennai, Bengaluru"
-              className="w-full rounded-xl border border-border bg-background/80 px-3.5 py-2.5 text-sm text-foreground placeholder:text-frost/40 focus:outline-none focus:ring-2 focus:ring-accent"
+              className="w-full rounded-xl border border-border bg-background/80 px-3.5 py-2.5 text-sm text-foreground placeholder:text-frost focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </div>
         </div>
@@ -140,7 +140,7 @@ export function IssueReportSection() {
         <div className="space-y-1.5">
           <label
             htmlFor="issue-details"
-            className="block text-xs font-bold uppercase tracking-wider text-frost/80"
+            className="block text-xs font-bold uppercase tracking-wider text-frost"
           >
             Issue Details
           </label>
@@ -154,7 +154,7 @@ export function IssueReportSection() {
               setDraftPrepared(false);
             }}
             placeholder="Describe what you observed, including location or steps to reproduce..."
-            className="w-full rounded-xl border border-border bg-background/80 px-3.5 py-2.5 text-sm text-foreground placeholder:text-frost/40 focus:outline-none focus:ring-2 focus:ring-accent"
+            className="w-full rounded-xl border border-border bg-background/80 px-3.5 py-2.5 text-sm text-foreground placeholder:text-frost focus:outline-none focus:ring-2 focus:ring-accent"
           />
         </div>
 
@@ -172,7 +172,7 @@ export function IssueReportSection() {
             </span>
           </button>
 
-          <span className="text-xs text-frost/70">
+          <span className="text-xs text-frost">
             Please avoid including sensitive personal details.
           </span>
         </div>
@@ -180,7 +180,7 @@ export function IssueReportSection() {
 
       {draftPrepared && isEmailConfigured ? (
         <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 flex items-start gap-2.5 text-xs text-foreground/90">
-          <CheckCircle2 className="size-4 text-emerald-400 shrink-0 mt-0.5" />
+          <CheckCircle2 className="size-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
           <span>
             Your default email client was asked to open a draft to{" "}
             <span className="font-semibold">{APP_CONFIG.supportEmail}</span>. Please send the

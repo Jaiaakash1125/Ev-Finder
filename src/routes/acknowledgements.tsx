@@ -73,7 +73,7 @@ function AcknowledgementsPage() {
               <p className="text-sm leading-relaxed text-foreground/85">{source.description}</p>
 
               {source.attribution || source.url ? (
-                <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-frost/85">
+                <div className="flex flex-wrap items-center gap-4 pt-1 text-xs text-frost">
                   {source.attribution ? <span>Attribution: {source.attribution}</span> : null}
                   {source.url ? (
                     <a

@@ -109,7 +109,7 @@ export const AboutSupportScreen: React.FC = () => {
               {isDark ? (
                 <Sun size={17} color="#f59e0b" fill="#f59e0b" />
               ) : (
-                <Moon size={17} color="#0284c7" fill="#0284c7" />
+                <Moon size={17} color={colors.primary} fill={colors.primary} />
               )}
             </TouchableOpacity>
           </View>

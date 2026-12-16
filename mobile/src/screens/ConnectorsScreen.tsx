@@ -425,9 +425,9 @@ const createStyles = (colors: AppThemeColors) => StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    backgroundColor: "rgba(0, 242, 254, 0.1)",
+    backgroundColor: colors.backgroundInput,
     borderWidth: 1,
-    borderColor: "rgba(0, 242, 254, 0.3)",
+    borderColor: colors.border,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: radius.full,
@@ -531,7 +531,7 @@ const createStyles = (colors: AppThemeColors) => StyleSheet.create({
   categoryBadgeText: {
     fontSize: 10,
     fontWeight: "900",
-    color: "#020617",
+    color: colors.accentForeground,
     textTransform: "uppercase",
   },
   powerBadge: {
@@ -541,7 +541,7 @@ const createStyles = (colors: AppThemeColors) => StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 4,
-    backgroundColor: "rgba(8, 12, 20, 0.88)",
+    backgroundColor: colors.backgroundCard,
     borderWidth: 1,
     borderColor: colors.border,
     paddingHorizontal: 10,
@@ -737,7 +737,7 @@ const createStyles = (colors: AppThemeColors) => StyleSheet.create({
   modalCloseBtn: {
     padding: 6,
     borderRadius: radius.full,
-    backgroundColor: "rgba(255, 255, 255, 0.08)",
+    backgroundColor: colors.backgroundInput,
   },
   modalScroll: {
     marginTop: spacing.md,

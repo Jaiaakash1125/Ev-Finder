@@ -336,7 +336,7 @@ export function PrivacyPolicyContent() {
               {APP_CONFIG.supportEmail}
             </a>
           </div>
-          <span className="text-xs text-frost/75">{APP_CONFIG.supportEmailNote}</span>
+          <span className="text-xs text-frost">{APP_CONFIG.supportEmailNote}</span>
         </div>
       </section>
     </InfoPageShell>

@@ -203,7 +203,7 @@ function LiveMapPage() {
             <h1 className="font-display text-3xl sm:text-4xl font-black tracking-tight">
               Live India EV Grid {search.city ? `· ${search.city}` : "· All India"}
             </h1>
-            <p className="mt-1 text-xs sm:text-sm text-frost/70">
+            <p className="mt-1 text-xs sm:text-sm text-frost">
               Interactive OpenStreetMap network with {stations.length} live verified charging points across India. Click any station pin or card for full specs and direct GPS routing.
             </p>
           </div>
@@ -272,10 +272,10 @@ function LiveMapPage() {
                       placeholder="Search city, station, or address..."
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      className="w-full rounded-xl border border-border bg-ink2/90 px-3.5 py-2 pl-9 text-xs text-foreground placeholder:text-frost/40 focus:border-accent focus:outline-none"
+                      className="w-full rounded-xl border border-border bg-ink2/90 px-3.5 py-2 pl-9 text-xs text-foreground placeholder:text-frost focus:border-accent focus:outline-none"
                     />
                     <svg
-                      className="absolute left-3 top-2.5 size-3.5 text-frost/50"
+                      className="absolute left-3 top-2.5 size-3.5 text-frost"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -287,7 +287,7 @@ function LiveMapPage() {
                     {query && (
                       <button
                         onClick={() => setQuery("")}
-                        className="absolute right-3 top-2 text-xs text-frost/50 hover:text-frost"
+                        className="absolute right-3 top-2 text-xs text-frost hover:text-foreground"
                       >
                         ✕
                       </button>
@@ -337,10 +337,10 @@ function LiveMapPage() {
                   {/* Stations Scrollable List */}
                   <div className="flex-1 overflow-y-auto space-y-2.5 custom-scrollbar pr-1">
                     {filteredStations.length === 0 ? (
-                      <div className="py-12 text-center text-xs text-frost/60">
+                      <div className="py-12 text-center text-xs text-frost">
                         <div className="text-xl mb-1">🔍</div>
                         <p className="font-bold">No stations found</p>
-                        <p className="text-[11px] text-frost/50 mt-0.5">Try resetting some filters</p>
+                        <p className="text-[11px] text-frost mt-0.5">Try resetting some filters</p>
                         <button
                           onClick={resetFilters}
                           className="mt-3 text-accent text-xs font-bold hover:underline"
@@ -372,7 +372,7 @@ function LiveMapPage() {
                                 <span className="text-[11px] uppercase font-bold text-accent bg-accent/10 px-2.5 py-0.5 rounded-md border border-accent/30">
                                   {station.network}
                                 </span>
-                                <span className="text-xs text-frost/70 font-semibold">
+                                <span className="text-xs text-frost font-semibold">
                                   📍 {station.city}
                                 </span>
                               </div>
@@ -380,7 +380,7 @@ function LiveMapPage() {
                               <h3 className="font-display text-base font-extrabold text-foreground group-hover:text-accent transition leading-tight mt-1">
                                 {station.name}
                               </h3>
-                              <p className="text-xs text-frost/80 line-clamp-2 mt-1 leading-relaxed">
+                              <p className="text-xs text-frost line-clamp-2 mt-1 leading-relaxed">
                                 {station.address}
                               </p>
 

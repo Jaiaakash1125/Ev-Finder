@@ -31,8 +31,8 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
       {/* Brand Header */}
       <View style={styles.topRow}>
         <View style={styles.brandRow}>
-          <View style={[styles.logoBadge, { backgroundColor: "rgba(0, 242, 254, 0.12)", borderColor: "rgba(0, 242, 254, 0.3)" }]}>
-            <Zap size={18} color="#00f2fe" fill="#00f2fe" />
+          <View style={[styles.logoBadge, { backgroundColor: colors.backgroundInput, borderColor: colors.border }]}>
+            <Zap size={18} color={colors.accent} fill={colors.accent} />
           </View>
           <View>
             <Text style={[styles.brandTitle, { color: colors.foreground }]}>
@@ -44,7 +44,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 
         {/* Right side: Live Badge + Theme Toggle */}
         <View style={styles.topRightGroup}>
-          <View style={[styles.statusBadge, { backgroundColor: "rgba(16, 185, 129, 0.12)", borderColor: "rgba(16, 185, 129, 0.3)" }]}>
+          <View style={[styles.statusBadge, { backgroundColor: colors.successBg, borderColor: colors.success }]}>
             <View style={[styles.pulseDot, { backgroundColor: colors.success }]} />
             <Text style={[styles.statusText, { color: colors.success }]}>
               {typeof stationCount === "number" && stationCount > 0
@@ -107,7 +107,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
         >
           <SlidersHorizontal
             size={16}
-            color={activeFilterCount > 0 ? "#020617" : colors.primary}
+            color={activeFilterCount > 0 ? colors.accentForeground : colors.primary}
           />
         </TouchableOpacity>
       </View>

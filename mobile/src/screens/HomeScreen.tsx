@@ -319,7 +319,7 @@ export const HomeScreen: React.FC = () => {
               {isDark ? (
                 <Sun size={17} color="#f59e0b" fill="#f59e0b" />
               ) : (
-                <Moon size={17} color="#0284c7" fill="#0284c7" />
+                <Moon size={17} color={colors.primary} fill={colors.primary} />
               )}
             </TouchableOpacity>
           </View>
@@ -646,7 +646,7 @@ const createStyles = (colors: AppThemeColors) => StyleSheet.create({
   },
   statCardHighlight: {
     borderColor: colors.border,
-    backgroundColor: "rgba(56, 189, 248, 0.08)",
+    backgroundColor: colors.backgroundInput,
   },
   statValue: {
     fontSize: 20,
@@ -777,7 +777,7 @@ const createStyles = (colors: AppThemeColors) => StyleSheet.create({
     marginTop: spacing.sm,
   },
   connectorPill: {
-    backgroundColor: "rgba(255, 255, 255, 0.05)",
+    backgroundColor: colors.backgroundInput,
     borderWidth: 1,
     borderColor: colors.borderSubtle,
     paddingHorizontal: 8,

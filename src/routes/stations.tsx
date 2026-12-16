@@ -169,7 +169,7 @@ function StationsPage() {
             <h1 className="font-display text-4xl lg:text-5xl font-black tracking-tight">
               Charging Stations {search.city ? `in ${search.city}` : "Across All India"}
             </h1>
-            <p className="mt-2 max-w-xl text-frost/70 text-sm">
+            <p className="mt-2 max-w-xl text-frost text-sm">
               Explore {stations.length} live verified charging points across India. Click any charging station to view details and launch exact Google Maps navigation.
             </p>
           </div>
@@ -177,7 +177,7 @@ function StationsPage() {
 
         {/* Quick Filter Badges Row */}
         <div className="mt-4 flex flex-wrap items-center gap-2 pt-3 border-t border-border/60 text-xs">
-          <span className="text-frost/60 font-semibold text-[11px]">Quick Filters:</span>
+          <span className="text-frost font-semibold text-[11px]">Quick Filters:</span>
           <button
             onClick={() => setFilter({ type: search.type === "dc" ? undefined : "dc" })}
             className={`rounded-full px-3 py-1 font-semibold transition ${
@@ -262,7 +262,7 @@ function StationsPage() {
               <div className="rounded-2xl glass-panel-subtle p-12 text-center text-frost">
                 <div className="text-3xl mb-3">⚡</div>
                 <p className="font-bold text-foreground text-base">No stations found matching filters</p>
-                <p className="text-xs text-frost/70 mt-1">Try selecting a different city, speed tier, or connector type.</p>
+                <p className="text-xs text-frost mt-1">Try selecting a different city, speed tier, or connector type.</p>
                 <button
                   onClick={resetFilters}
                   className="mt-5 rounded-full charge-button px-6 py-2.5 text-xs font-bold shadow-lg"

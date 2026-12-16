@@ -1,4 +1,4 @@
-import React, { useState, useLayoutEffect } from "react";
+import React, { useState, useLayoutEffect, useMemo } from "react";
 import {
   View,
   Text,
@@ -18,7 +18,8 @@ import {
   MOBILE_DATA_SOURCES,
   MOBILE_OPEN_SOURCE_LICENSES,
 } from "../constants/appInfo";
-import { darkColors, radius, spacing } from "../theme/theme";
+import { radius, spacing } from "../theme/theme";
+import { useTheme, type AppThemeColors } from "../theme/ThemeContext";
 
 type Props = NativeStackScreenProps<RootStackParamList, "LegalInfo">;
 
@@ -163,6 +164,8 @@ function getDocSections(doc: LegalDocType): DocSection[] {
 
 export const LegalInfoScreen: React.FC<Props> = ({ route, navigation }) => {
   const { doc } = route.params;
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const [openingWeb, setOpeningWeb] = useState(false);
   const [webError, setWebError] = useState<string | null>(null);
 
@@ -193,10 +196,10 @@ export const LegalInfoScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const renderHeaderIcon = () => {
-    if (doc === "privacy") return <Shield size={20} color={darkColors.accent} />;
-    if (doc === "acknowledgements") return <Database size={20} color={darkColors.accent} />;
-    if (doc === "licenses") return <Code2 size={20} color={darkColors.accent} />;
-    return <FileText size={20} color={darkColors.accent} />;
+    if (doc === "privacy") return <Shield size={20} color={colors.accent} />;
+    if (doc === "acknowledgements") return <Database size={20} color={colors.accent} />;
+    if (doc === "licenses") return <Code2 size={20} color={colors.accent} />;
+    return <FileText size={20} color={colors.accent} />;
   };
 
   return (
@@ -224,9 +227,9 @@ export const LegalInfoScreen: React.FC<Props> = ({ route, navigation }) => {
             activeOpacity={0.85}
           >
             {openingWeb ? (
-              <ActivityIndicator size="small" color={darkColors.accentForeground} />
+              <ActivityIndicator size="small" color={colors.accentForeground} />
             ) : (
-              <ExternalLink size={15} color={darkColors.accentForeground} />
+              <ExternalLink size={15} color={colors.accentForeground} />
             )}
             <Text style={styles.webButtonText}>
               {openingWeb ? "Opening Browser..." : "View Public Page Online"}
@@ -236,7 +239,7 @@ export const LegalInfoScreen: React.FC<Props> = ({ route, navigation }) => {
 
         {webError ? (
           <View style={styles.errorBanner}>
-            <AlertCircle size={15} color={darkColors.destructive} />
+            <AlertCircle size={15} color={colors.destructive} />
             <Text style={styles.errorText}>{webError}</Text>
           </View>
         ) : null}
@@ -256,97 +259,98 @@ export const LegalInfoScreen: React.FC<Props> = ({ route, navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: darkColors.background,
-  },
-  content: {
-    padding: spacing.lg,
-    paddingBottom: spacing.xxxl,
-    gap: spacing.md,
-  },
-  headerCard: {
-    backgroundColor: darkColors.backgroundSecondary,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: darkColors.border,
-    padding: spacing.lg,
-    gap: spacing.md,
-  },
-  headerTop: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: spacing.md,
-  },
-  iconBox: {
-    width: 42,
-    height: 42,
-    borderRadius: radius.md,
-    backgroundColor: "rgba(0, 242, 254, 0.12)",
-    borderWidth: 1,
-    borderColor: darkColors.border,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  headerTextWrap: {
-    flex: 1,
-  },
-  headerTitle: {
-    color: darkColors.foreground,
-    fontSize: 18,
-    fontWeight: "800",
-  },
-  headerSub: {
-    color: darkColors.foregroundMuted,
-    fontSize: 12,
-    marginTop: 2,
-  },
-  webButton: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-    backgroundColor: darkColors.accent,
-    borderRadius: radius.md,
-    paddingVertical: 11,
-    paddingHorizontal: spacing.md,
-  },
-  webButtonText: {
-    color: darkColors.accentForeground,
-    fontSize: 13,
-    fontWeight: "800",
-  },
-  errorBanner: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
-    backgroundColor: darkColors.destructiveBg,
-    borderRadius: radius.sm,
-    padding: spacing.sm,
-  },
-  errorText: {
-    color: darkColors.destructive,
-    fontSize: 12,
-    flex: 1,
-  },
-  sectionCard: {
-    backgroundColor: darkColors.backgroundSecondary,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderColor: darkColors.borderSubtle,
-    padding: spacing.lg,
-    gap: spacing.xs,
-  },
-  sectionHeading: {
-    color: darkColors.foreground,
-    fontSize: 15,
-    fontWeight: "800",
-    marginBottom: 4,
-  },
-  sectionBody: {
-    color: darkColors.foregroundMuted,
-    fontSize: 13,
-    lineHeight: 20,
-  },
-});
+const createStyles = (colors: AppThemeColors) =>
+  StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: colors.background,
+    },
+    content: {
+      padding: spacing.lg,
+      paddingBottom: spacing.xxxl,
+      gap: spacing.md,
+    },
+    headerCard: {
+      backgroundColor: colors.backgroundSecondary,
+      borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: colors.border,
+      padding: spacing.lg,
+      gap: spacing.md,
+    },
+    headerTop: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: spacing.md,
+    },
+    iconBox: {
+      width: 42,
+      height: 42,
+      borderRadius: radius.md,
+      backgroundColor: colors.backgroundInput,
+      borderWidth: 1,
+      borderColor: colors.border,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    headerTextWrap: {
+      flex: 1,
+    },
+    headerTitle: {
+      color: colors.foreground,
+      fontSize: 18,
+      fontWeight: "800",
+    },
+    headerSub: {
+      color: colors.foregroundMuted,
+      fontSize: 12,
+      marginTop: 2,
+    },
+    webButton: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 8,
+      backgroundColor: colors.accent,
+      borderRadius: radius.md,
+      paddingVertical: 11,
+      paddingHorizontal: spacing.md,
+    },
+    webButtonText: {
+      color: colors.accentForeground,
+      fontSize: 13,
+      fontWeight: "800",
+    },
+    errorBanner: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      backgroundColor: colors.destructiveBg,
+      borderRadius: radius.sm,
+      padding: spacing.sm,
+    },
+    errorText: {
+      color: colors.destructive,
+      fontSize: 12,
+      flex: 1,
+    },
+    sectionCard: {
+      backgroundColor: colors.backgroundSecondary,
+      borderRadius: radius.lg,
+      borderWidth: 1,
+      borderColor: colors.borderSubtle,
+      padding: spacing.lg,
+      gap: spacing.xs,
+    },
+    sectionHeading: {
+      color: colors.foreground,
+      fontSize: 15,
+      fontWeight: "800",
+      marginBottom: 4,
+    },
+    sectionBody: {
+      color: colors.foregroundMuted,
+      fontSize: 13,
+      lineHeight: 20,
+    },
+  });

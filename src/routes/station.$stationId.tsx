@@ -60,7 +60,7 @@ function StationDetailPage() {
         <div className="flex items-center justify-between">
           <Link
             to="/stations"
-            className="text-sm text-frost/60 hover:text-accent transition flex items-center gap-1.5"
+            className="text-sm text-frost hover:text-accent transition flex items-center gap-1.5"
           >
             <span>←</span> Back to all stations
           </Link>
@@ -79,8 +79,8 @@ function StationDetailPage() {
               <span className="text-sm font-bold uppercase tracking-wider text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/30">
                 {station.network}
               </span>
-              <span className="text-sm text-frost/70">📍 {station.city}, {station.state}</span>
-              <span className="text-xs text-frost/40">
+              <span className="text-sm text-frost">📍 {station.city}, {station.state}</span>
+              <span className="text-xs text-frost">
                 GPS: {station.lat.toFixed(4)}, {station.lng.toFixed(4)}
               </span>
             </div>
@@ -88,22 +88,22 @@ function StationDetailPage() {
             <h1 className="mt-3 font-display text-4xl lg:text-6xl font-black tracking-tight">
               {station.name}
             </h1>
-            <p className="mt-3 text-lg text-frost/70">
+            <p className="mt-3 text-lg text-frost">
               {station.address}
             </p>
 
             {/* Metrics cards */}
             <div className="mt-8 grid sm:grid-cols-2 gap-4">
               <div className="rounded-2xl glass-panel-subtle p-5">
-                <p className="text-[11px] uppercase tracking-wider text-frost/50">Total Charging Bays</p>
+                <p className="text-[11px] uppercase tracking-wider text-frost">Total Charging Bays</p>
                 <p className="mt-1 font-display text-3xl font-extrabold text-accent">
-                  🔌 {station.totalPorts} <span className="text-lg text-frost/40">Ports</span>
+                  🔌 {station.totalPorts} <span className="text-lg text-frost">Ports</span>
                 </p>
               </div>
               <div className="rounded-2xl glass-panel-subtle p-5">
-                <p className="text-[11px] uppercase tracking-wider text-frost/50">Max Power Output</p>
+                <p className="text-[11px] uppercase tracking-wider text-frost">Max Power Output</p>
                 <p className="mt-1 font-display text-3xl font-extrabold text-foreground">
-                  ⚡ {station.maxPowerKw} <span className="text-lg text-frost/40">kW</span>
+                  ⚡ {station.maxPowerKw} <span className="text-lg text-frost">kW</span>
                 </p>
               </div>
             </div>
@@ -126,7 +126,7 @@ function StationDetailPage() {
                 {station.amenities.map((a: string) => (
                   <span
                     key={a}
-                    className="rounded-lg border border-border px-3 py-1.5 text-sm text-frost/70"
+                    className="rounded-lg border border-border px-3 py-1.5 text-sm text-frost"
                   >
                     {a}
                   </span>
@@ -139,7 +139,7 @@ function StationDetailPage() {
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h2 className="font-display text-xl font-bold">Location & OpenStreetMap</h2>
-                  <p className="text-xs text-frost/60 mt-0.5">
+                  <p className="text-xs text-frost mt-0.5">
                     Precise GPS coordinates: {station.lat}, {station.lng}
                   </p>
                 </div>
@@ -174,18 +174,18 @@ function StationDetailPage() {
           {/* Sticky Sidebar */}
           <aside className="h-fit lg:sticky lg:top-6 rounded-2xl glass-panel p-6 space-y-5">
             <div>
-              <p className="text-[11px] uppercase tracking-wider text-frost/50">Hours</p>
+              <p className="text-[11px] uppercase tracking-wider text-frost">Hours</p>
               <p className="mt-1 font-medium">{station.hours}</p>
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-wider text-frost/50">Driver rating</p>
+              <p className="text-[11px] uppercase tracking-wider text-frost">Driver rating</p>
               <p className="mt-1 font-medium">
                 ★ {station.rating.toFixed(1)}{" "}
-                <span className="text-frost/50">({station.reviews} reviews)</span>
+                <span className="text-frost">({station.reviews} reviews)</span>
               </p>
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-wider text-frost/50">Payment</p>
+              <p className="text-[11px] uppercase tracking-wider text-frost">Payment</p>
               <p className="mt-1 font-medium">UPI · FastTag · Card · In-app wallet</p>
             </div>
 

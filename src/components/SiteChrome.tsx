@@ -63,7 +63,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-200 ${
                 isMapActive
                   ? "bg-accent/15 text-accent border border-accent/40 font-bold shadow-sm shadow-accent/10"
-                  : "text-frost/70 hover:text-foreground hover:bg-ink2/60 border border-transparent"
+                  : "text-frost hover:text-foreground hover:bg-ink2/60 border border-transparent"
               }`}
             >
               {isMapActive && <span className="size-2 rounded-full bg-accent animate-pulse" />}
@@ -75,7 +75,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-200 ${
                 isListActive
                   ? "bg-accent/15 text-accent border border-accent/40 font-bold shadow-sm shadow-accent/10"
-                  : "text-frost/70 hover:text-foreground hover:bg-ink2/60 border border-transparent"
+                  : "text-frost hover:text-foreground hover:bg-ink2/60 border border-transparent"
               }`}
             >
               {isListActive && <span className="size-2 rounded-full bg-accent animate-pulse" />}
@@ -87,7 +87,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-200 ${
                 isConnectorsActive
                   ? "bg-accent/15 text-accent border border-accent/40 font-bold shadow-sm shadow-accent/10"
-                  : "text-frost/70 hover:text-foreground hover:bg-ink2/60 border border-transparent"
+                  : "text-frost hover:text-foreground hover:bg-ink2/60 border border-transparent"
               }`}
             >
               {isConnectorsActive && (
@@ -101,7 +101,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               className={`flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-200 ${
                 isAboutActive
                   ? "bg-accent/15 text-accent border border-accent/40 font-bold shadow-sm shadow-accent/10"
-                  : "text-frost/70 hover:text-foreground hover:bg-ink2/60 border border-transparent"
+                  : "text-frost hover:text-foreground hover:bg-ink2/60 border border-transparent"
               }`}
             >
               {isAboutActive && <span className="size-2 rounded-full bg-accent animate-pulse" />}
@@ -150,7 +150,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
 
         {children}
 
-        <footer className="px-6 sm:px-8 lg:px-14 pb-10 pt-10 border-t border-border bg-background/40 backdrop-blur-sm text-sm text-frost/75">
+        <footer className="px-6 sm:px-8 lg:px-14 pb-10 pt-10 border-t border-border bg-background/40 backdrop-blur-sm text-sm text-frost">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 pb-8 border-b border-border/60">
             <div className="space-y-2.5">
               <div className="flex items-center gap-2.5">
@@ -165,14 +165,14 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                   EV Stations India
                 </span>
               </div>
-              <p className="text-xs font-semibold text-emerald-400">Find. Charge. Drive.</p>
-              <p className="text-xs text-frost/70 leading-relaxed">
+              <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Find. Charge. Drive.</p>
+              <p className="text-xs text-frost leading-relaxed">
                 Public EV charging station discovery across India with OpenStreetMap mapping and
                 external GPS navigation.
               </p>
               <div className="pt-1 flex items-center gap-2">
                 <ThemeToggle className="size-7 rounded-lg text-xs" />
-                <span className="text-xs text-frost/60">Toggle theme</span>
+                <span className="text-xs text-frost">Toggle theme</span>
               </div>
             </div>
 
@@ -182,27 +182,27 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               </h3>
               <ul className="space-y-1.5 text-xs sm:text-sm">
                 <li>
-                  <Link to="/" className="text-frost/80 hover:text-accent transition">
+                  <Link to="/" className="text-frost hover:text-accent transition">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link to="/map" className="text-frost/80 hover:text-accent transition">
+                  <Link to="/map" className="text-frost hover:text-accent transition">
                     Map View
                   </Link>
                 </li>
                 <li>
-                  <Link to="/stations" className="text-frost/80 hover:text-accent transition">
+                  <Link to="/stations" className="text-frost hover:text-accent transition">
                     List View
                   </Link>
                 </li>
                 <li>
-                  <Link to="/connectors" className="text-frost/80 hover:text-accent transition">
+                  <Link to="/connectors" className="text-frost hover:text-accent transition">
                     Connector Guide
                   </Link>
                 </li>
                 <li>
-                  <Link to="/about" className="text-frost/80 hover:text-accent transition">
+                  <Link to="/about" className="text-frost hover:text-accent transition">
                     About Us
                   </Link>
                 </li>
@@ -215,27 +215,27 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               </h3>
               <ul className="space-y-1.5 text-xs sm:text-sm">
                 <li>
-                  <Link to="/privacy-policy" className="text-frost/80 hover:text-accent transition">
+                  <Link to="/privacy-policy" className="text-frost hover:text-accent transition">
                     Privacy Policy
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/terms-and-conditions"
-                    className="text-frost/80 hover:text-accent transition"
+                    className="text-frost hover:text-accent transition"
                   >
                     Terms and Conditions
                   </Link>
                 </li>
                 <li>
-                  <Link to="/disclaimer" className="text-frost/80 hover:text-accent transition">
+                  <Link to="/disclaimer" className="text-frost hover:text-accent transition">
                     Disclaimer
                   </Link>
                 </li>
                 <li>
                   <Link
                     to="/acknowledgements"
-                    className="text-frost/80 hover:text-accent transition"
+                    className="text-frost hover:text-accent transition"
                   >
                     Data Sources and Acknowledgements
                   </Link>
@@ -249,7 +249,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
               </h3>
               <ul className="space-y-1.5 text-xs sm:text-sm">
                 <li>
-                  <Link to="/support" className="text-frost/80 hover:text-accent transition">
+                  <Link to="/support" className="text-frost hover:text-accent transition">
                     Contact and Support
                   </Link>
                 </li>
@@ -257,7 +257,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
                   <Link
                     to="/support"
                     hash="report-issue"
-                    className="text-frost/80 hover:text-accent transition"
+                    className="text-frost hover:text-accent transition"
                   >
                     Report an Issue
                   </Link>
@@ -266,7 +266,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-frost/65">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-frost">
             <span>© {currentYear} EV Stations India Team. Third-party map data and trademarks belong to their respective owners.</span>
             <span>OpenStreetMap Powered</span>
           </div>

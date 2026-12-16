@@ -96,7 +96,7 @@ export function StationFilterPanel({
 
       {/* 1. City Filter */}
       <div>
-        <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-frost/70 mb-2 font-bold">
+        <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-frost mb-2 font-bold">
           <span>City / Region</span>
           {filters.city && (
             <button
@@ -152,7 +152,7 @@ export function StationFilterPanel({
 
       {/* 2. Charging Type: DC Fast vs AC Standard */}
       <div>
-        <p className="text-[11px] uppercase tracking-wider text-frost/70 mb-2 font-bold">
+        <p className="text-[11px] uppercase tracking-wider text-frost mb-2 font-bold">
           Charging Type
         </p>
         <div className="grid grid-cols-3 gap-1.5 bg-ink2/50 p-1 rounded-xl border border-border">
@@ -191,7 +191,7 @@ export function StationFilterPanel({
 
       {/* 3. Connector Speed / Power (kW) */}
       <div>
-        <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-frost/70 mb-2 font-bold">
+        <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-frost mb-2 font-bold">
           <span>Charging Speed (Power)</span>
           {filters.power && (
             <button
@@ -228,7 +228,7 @@ export function StationFilterPanel({
 
       {/* 4. Connector Types */}
       <div>
-        <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-frost/70 mb-2 font-bold">
+        <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-frost mb-2 font-bold">
           <span>Connector Type</span>
           {filters.connector && (
             <button
@@ -265,7 +265,7 @@ export function StationFilterPanel({
 
       {/* 5. Charging Network */}
       <div>
-        <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-frost/70 mb-2 font-bold">
+        <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-frost mb-2 font-bold">
           <span>Charging Network</span>
           {filters.network && (
             <button

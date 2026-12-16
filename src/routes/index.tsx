@@ -111,7 +111,7 @@ function Index() {
             <br />
             <span className="text-charge-gradient">across India.</span>
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-frost/70 leading-relaxed">
+          <p className="mt-5 max-w-xl text-lg text-frost leading-relaxed">
             Navigate {stations.length} verified live public EV charging locations from Kashmir to Kanyakumari on a free,
             open map. Select any Indian city or view All India to find nearby charging stations with instant Google Maps navigation.
           </p>
@@ -122,7 +122,7 @@ function Index() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {/* Interactive City Selector */}
             <div className="rounded-xl border border-border bg-ink2/60 px-4 py-2.5 relative flex flex-col justify-center">
-              <span className="text-[10px] uppercase tracking-wider text-frost/50 block font-bold">
+              <span className="text-[10px] uppercase tracking-wider text-frost block font-bold">
                 Select Region / City
               </span>
               <select
@@ -152,7 +152,7 @@ function Index() {
 
           {/* Quick city pills */}
           <div className="mt-3.5 flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-frost/50 text-[11px] font-semibold mr-1">Quick Select:</span>
+            <span className="text-frost text-[11px] font-semibold mr-1">Quick Select:</span>
             <button
               onClick={() => selectCity("All India")}
               className={`rounded-full px-3 py-1 font-semibold transition text-xs ${
@@ -192,7 +192,7 @@ function Index() {
             className="rounded-2xl glass-panel-subtle px-6 py-4 flex-1 min-w-[200px]"
           >
             <p className="font-display text-3xl font-extrabold text-foreground">{s.v}</p>
-            <p className="text-sm text-frost/60">{s.l}</p>
+            <p className="text-sm text-frost">{s.l}</p>
           </div>
         ))}
       </section>
@@ -208,7 +208,7 @@ function Index() {
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight">
                 EV Grid: {selectedCity}
               </h2>
-              <p className="mt-2 text-sm text-frost/70 max-w-xl">
+              <p className="mt-2 text-sm text-frost max-w-xl">
                 Explore charging stations across {selectedCity}. Click any station for details and instant Google Maps directions.
               </p>
             </div>
@@ -279,7 +279,7 @@ function Index() {
             <h2 className="font-display text-3xl font-extrabold tracking-tight">
               Charging Hubs in {selectedCity}
             </h2>
-            <p className="text-sm text-frost/60 mt-1">
+            <p className="text-sm text-frost mt-1">
               {displayStations.length} live stations displayed · Click any station for specs & Google Maps navigation
             </p>
           </div>

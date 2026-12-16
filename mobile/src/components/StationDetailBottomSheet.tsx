@@ -94,8 +94,8 @@ export const StationDetailBottomSheet: React.FC<StationDetailBottomSheetProps> =
                   onPress={handleViewDetails}
                   activeOpacity={0.85}
                 >
-                  <Text style={styles.primaryNavText}>View Details</Text>
-                  <ArrowRight size={17} color="#020617" />
+                  <Text style={[styles.primaryNavText, { color: colors.accentForeground }]}>View Details</Text>
+                  <ArrowRight size={17} color={colors.accentForeground} />
                 </TouchableOpacity>
               ) : null}
 
@@ -158,12 +158,12 @@ export const StationDetailBottomSheet: React.FC<StationDetailBottomSheetProps> =
                     style={[
                       styles.connPill,
                       {
-                        backgroundColor: "rgba(0, 242, 254, 0.08)",
-                        borderColor: "rgba(0, 242, 254, 0.25)",
+                        backgroundColor: colors.backgroundInput,
+                        borderColor: colors.border,
                       },
                     ]}
                   >
-                    <Zap size={13} color="#00f2fe" />
+                    <Zap size={13} color={colors.accent} />
                     <Text style={[styles.connText, { color: colors.foreground }]}>{c}</Text>
                   </View>
                 ))}
