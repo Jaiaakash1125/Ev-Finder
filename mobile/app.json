@@ -7,7 +7,6 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
     "updates": {
       "url": "https://u.expo.dev/8f2a0c0e-33cb-4ac0-9f97-c0697030c720",
       "checkAutomatically": "ON_LOAD",
